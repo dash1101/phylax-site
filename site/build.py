@@ -47,7 +47,7 @@ import shared_guides  # noqa: E402
 import site_search  # noqa: E402
 
 SIBLING = os.path.join("..", "RPCortex-site")       # where the other site's repository usually is, from this one
-ASSETS = ("ds", "img", "js", "css", "sim", "d2-sim", "d2-full", "phylax.css", "logo.svg", "favicon.svg", "CNAME")
+ASSETS = ("ds", "img", "js", "css", "sim", "d2-sim", "d2-full", "phylax.css", "logo.svg", "favicon.svg", "favicon.ico", "CNAME")
 
 
 def load(name):
@@ -317,13 +317,13 @@ class Site:
         return ('<!doctype html>\n<html lang="en"><head><meta charset="utf-8">'
                 '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">'
                 '<title>%s</title><meta name="description" content="%s">%s%s'
-                '<link rel="icon" type="image/svg+xml" href="%sfavicon.svg"><link rel="apple-touch-icon" href="%simg/brand/apple-touch-icon.png">'
+                '<link rel="icon" type="image/svg+xml" href="%sfavicon.svg"><link rel="icon" type="image/png" sizes="192x192" href="%simg/brand/icon-192.png"><link rel="apple-touch-icon" href="%simg/brand/apple-touch-icon.png">'
                 '<link rel="preload" as="font" type="font/woff2" crossorigin href="%sds/fonts/BricolageGrotesque-latin.woff2">'
                 '<link rel="preload" as="font" type="font/woff2" crossorigin href="%sds/fonts/InstrumentSans-latin.woff2">'
                 '<link rel="stylesheet" href="%sds/ds.css"><link rel="stylesheet" href="%sphylax.css">%s'
                 '</head><body><a class="skip" href="#main">Skip to content</a>%s%s%s%s%s%s</body></html>\n'
                 % (html.escape(title), html.escape(meta.get("description", ""), quote=True), self.social, theme_head(),
-                   root, root, root, root, root, root, styles,
+                   root, root, root, root, root, root, root, styles,
                    self.statusbar(root), self.nav(meta.get("nav", ""), root), body,
                    self.footer(root), self.moved(), scripts))
 
