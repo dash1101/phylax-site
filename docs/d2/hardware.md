@@ -42,7 +42,7 @@ The D2 is designed and not built yet, so parts can still change.
 - **Audio:** a built-in speaker and microphone, for voice memos in Messages, over LoRa.
   Push-to-talk is planned. The radio kill switch also physically disconnects
   the microphone.
-- **Power:** a cell of about 1,900 mAh, nearly twice the D1's, with USB-C charging that keeps working while the
+- **Power:** a cell of about 1,900 mAh, with USB-C charging that keeps working while the
   device is off, a fuel gauge, and a power button that wakes it from sleep. How long a
   charge lasts will be measured on the first board.
 - **Controls:** a D-pad with OK, Home and Back, in place of the D1's knob.

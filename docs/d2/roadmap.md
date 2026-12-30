@@ -5,7 +5,7 @@ What is done, and what comes next.
 {{fcc}}
 
 1. Schematic, checked against the datasheets. **Done.**
-2. An independent review of the schematic, with its fixes applied. **Done.**
+2. A second pass over the schematic, with its fixes applied. No outside engineer has looked at it yet. **Done.**
 3. NFC moved to the ST25R3916. **Done.**
 4. Board layout and routing, and a case drawn around the board. **Done.**
 5. The first prototype board, built and brought up on the bench.

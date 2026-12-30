@@ -127,7 +127,7 @@ og_image: img/d2/og-2.jpg
       <article class="chapter" id="part-10" data-i="10" data-title="Infrared" data-parts="ir" data-s="ir" data-call="IR LED and receiver" data-view="lid" data-still="inside">
         <div class="card glass reveal"><div class="tag">10 &middot; Infrared</div><h3>IR LED and receiver</h3>
           <p>At the end of the case, for learning remotes and playing them back.</p>
-          <div class="was"><span class="d1crop" style="--x:.4345;--y:.3760"><img src="{{root}}img/d1/render/render-exploded-720.webp" width="720" height="750" alt="" loading="lazy" decoding="async"></span><p><b>On the Phylax D1</b> the same pair, bent to fit the printed case.</p></div></div>
+          <div class="was"><span class="d1crop" style="--x:.4345;--y:.3760"><img src="{{root}}img/d1/render/render-exploded-720.webp" width="720" height="750" alt="" loading="lazy" decoding="async"></span><p><b>On the Phylax D1</b> a receiver only. It can tell that a remote was pressed, and learning comes later.</p></div></div>
       </article>
 
       <article class="chapter" id="part-11" data-i="11" data-title="iButton" data-parts="ibutton" data-s="ibutton" data-call="1-Wire pads" data-view="lid" data-still="inside">
@@ -137,9 +137,9 @@ og_image: img/d2/og-2.jpg
 
       <article class="chapter" id="part-12" data-i="12" data-title="Battery and charging" data-parts="power" data-s="battery" data-call="About 1,900 mAh" data-view="cell" data-still="exploded">
         <div class="card glass reveal"><div class="tag">12 &middot; Power</div><h3>Battery and charging</h3>
-          <p>A flat cell of about 1,900&nbsp;mAh behind the board, nearly twice the D1&rsquo;s 1,000&nbsp;mAh. USB-C charging keeps working while the device is off, a fuel gauge reports what&rsquo;s left, and a buck-boost converter holds 3.3&nbsp;V steady as the cell runs down. A button on the side wakes it from sleep.</p>
+          <p>A flat cell of about 1,900&nbsp;mAh behind the board. USB-C charging keeps working while the device is off, a fuel gauge reports what&rsquo;s left, and a buck-boost converter holds 3.3&nbsp;V steady as the cell runs down. A button on the side wakes it from sleep.</p>
           <p class="aside">The screen shows sample values. How long a charge lasts will be measured on the first board.</p>
-          <div class="was"><span class="d1crop" style="--x:.5502;--y:.6764"><img src="{{root}}img/d1/render/render-exploded-720.webp" width="720" height="750" alt="" loading="lazy" decoding="async"></span><p><b>On the Phylax D1</b> a 1,000&nbsp;mAh LiPo and a TP4056 charger board.</p></div></div>
+          <div class="was"><span class="d1crop" style="--x:.5502;--y:.6764"><img src="{{root}}img/d1/render/render-exploded-720.webp" width="720" height="750" alt="" loading="lazy" decoding="async"></span><p><b>On the Phylax D1</b> a 2,000&nbsp;mAh LiPo and a TP4056 charger board.</p></div></div>
       </article>
 
       <article class="chapter" id="part-13" data-i="13" data-title="Radio kill switch" data-parts="kill led" data-s="subghz" data-call="Radio kill switch" data-kill data-view="edge" data-still="hero">
@@ -157,7 +157,7 @@ og_image: img/d2/og-2.jpg
       <article class="chapter" id="part-15" data-i="15" data-title="Flipper Zero files" data-parts="sd" data-s="files" data-call="microSD card" data-view="under" data-still="underside">
         <div class="card glass reveal"><div class="tag">15 &middot; Files</div><h3>Opens Flipper Zero files</h3>
           <p>The goal is for the D2 to open the files people already have from a Flipper Zero, as they are: .sub recordings for sub-GHz, .ir remotes, .nfc cards and BadUSB scripts. Copy them to the microSD card and they show up in one list, each opening in the app that plays it.</p>
-          <p class="aside">A goal for the D2 software. The Phylax D1 already reads Flipper&rsquo;s .sub, .ir and .nfc files.</p></div>
+          <p class="aside">A goal for the D2 software. The Phylax D1 reads .sub files today, and the other kinds are still to come.</p></div>
       </article>
 
       <article class="chapter" id="part-16" data-i="16" data-title="Phylax App Store" data-s="store" data-view="screen" data-still="hero">
@@ -299,13 +299,13 @@ og_image: img/d2/og-2.jpg
         <tr><td>Wi-Fi</td><td>2.4&nbsp;GHz</td><td>2.4&nbsp;GHz, plus 5&nbsp;GHz on an ESP32-C5</td></tr>
         <tr><td>Sub-GHz</td><td>One CC1101, 433&nbsp;MHz</td><td>Two CC1101s, 315 to 915&nbsp;MHz</td></tr>
         <tr><td>LoRa</td><td>SX1276, 915&nbsp;MHz</td><td>SX1276, 868/915&nbsp;MHz</td></tr>
-        <tr><td>125&nbsp;kHz</td><td>Optional add-on, read only</td><td>Read, write and emulate</td></tr>
+        <tr><td>125&nbsp;kHz</td><td>No</td><td>Read, write and emulate</td></tr>
         <tr><td>GPS</td><td>Optional add-on</td><td>Built in</td></tr>
-        <tr><td>iButton</td><td>No</td><td>Yes</td></tr>
+        <tr><td>iButton</td><td>Optional add-on, reads the key&rsquo;s number</td><td>Yes</td></tr>
         <tr><td>NFC</td><td>PN532</td><td>ST25R3916: designed to read and write</td></tr>
         <tr><td>Controls</td><td>Knob, Home, Back</td><td>D-pad with OK, Home, Back</td></tr>
         <tr><td>Audio</td><td>Buzzer</td><td>Built-in speaker and microphone: voice memos over LoRa, with push-to-talk planned</td></tr>
-        <tr><td>Flipper Zero files</td><td>Reads Flipper&rsquo;s .sub, .ir and .nfc files</td><td>Goal: reads Flipper&rsquo;s .sub, .ir and .nfc files and BadUSB scripts</td></tr>
+        <tr><td>Flipper Zero files</td><td>Reads .sub files</td><td>Goal: reads Flipper&rsquo;s .sub, .ir and .nfc files and BadUSB scripts</td></tr>
         <tr><td>Apps</td><td>RPCortex packages</td><td>The Phylax App Store on the device, with services for RPCortex and apps for Phylax devices</td></tr>
         <tr><td>Messaging</td><td>LoRa mesh, encrypted channels later</td><td>One Messages app over LoRa, with text and voice memos, encrypted private chats and groups, and open public rooms</td></tr>
         <tr><td>Radio kill switch</td><td>Planned, in software</td><td>In hardware</td></tr>
@@ -319,7 +319,7 @@ og_image: img/d2/og-2.jpg
   <div class="sec-head"><div class="eyebrow"><span class="stripes" aria-hidden="true"><i></i><i></i><i></i></span>Timeline</div><h2>When could I get one?</h2>
     <p>Not soon, but it has a path. These are goals, not promises: hardware tends to run late, and any step can send it back to the one before.</p></div>
   <ol class="when">
-    <li class="did"><b>Done, December 2026</b><h3>Designed on paper</h3><p>The circuit board and the case are finished and checked.</p></li>
+    <li class="did"><b>Done, December 2026</b><h3>Designed on paper</h3><p>The circuit board and the case are designed. The last checks before the first order are under way.</p></li>
     <li class="now"><b>Early 2027</b><h3>The first real ones</h3><p>A handful of prototypes get built, switched on and tested, one radio at a time. You&rsquo;ll see it happen on <a href="https://instagram.com/phylax.ig" target="_blank" rel="noopener">Instagram</a>.</p></li>
     <li><b>Spring 2027</b><h3>Fix what they show</h3><p>Better boards if needed, and the software that makes it worth carrying.</p></li>
     <li><b>Mid 2027</b><h3>A crowdfunding campaign, if it earns one</h3><p>Only if the prototypes work and enough people want it. <a href="https://www.kickstarter.com/profile/phylax" target="_blank" rel="noopener">Follow Phylax on Kickstarter</a> to hear if it starts.</p></li>
@@ -343,9 +343,10 @@ og_image: img/d2/og-2.jpg
     <div class="panel reveal"><div class="road-head"><h3>Phylax D2</h3><span class="pill next"><i></i>In development</span></div>
       <div class="feat">Requirements settled and parts chosen <span class="badge b-done">done</span></div>
       <div class="feat">Schematic drawn and checked against the datasheets <span class="badge b-done">done</span></div>
-      <div class="feat">An independent review of the schematic <span class="badge b-done">done</span></div>
-      <div class="feat">Board layout and routing, independently reviewed twice <span class="badge b-done">done</span></div>
-      <div class="feat">A case drawn around the real board <span class="badge b-done">done</span></div>
+      <div class="feat">The schematic gone over again, with its fixes applied <span class="badge b-done">done</span></div>
+      <div class="feat">Board layout and routing, with repeated checks on the computer <span class="badge b-done">done</span></div>
+      <div class="feat">A look from an outside engineer <span class="badge b-late">not yet</span></div>
+      <div class="feat">A case drawn around the board design <span class="badge b-done">done</span></div>
       <div class="feat">The first prototype board, built and brought up <span class="badge b-next">next</span></div>
       <div class="feat"><span>The D2&rsquo;s interface and apps, running in the <a href="{{root}}d2-sim/">browser simulator</a></span> <span class="badge b-done">done</span></div>
       <div class="feat">The software under it on the real board: drivers, the ESP32-C5 firmware, the kill switch <span class="badge b-late">later</span></div>
@@ -383,7 +384,7 @@ og_image: img/d2/og-2.jpg
     <details class="faq-q" id="faq-water"><summary>Is it waterproof?</summary><div class="faq-a">
       <p>No. The D2 is not designed to be waterproof, so keep it dry.</p></div></details>
     <details class="faq-q" id="faq-buy"><summary>Is it for sale yet?</summary><div class="faq-a">
-      <p>Not yet. The Phylax D2 is still being designed. The circuit board and the case are designed and checked on paper. Next comes the first prototype, built and tested. The planned price is $165. That&rsquo;s an estimate and it can change. The <a href="{{root}}socials.html">socials page</a> is the place to ask or to follow along.</p></div></details>
+      <p>Not yet. The Phylax D2 is still being designed. The circuit board and the case are designed, and the last checks before the first order are under way. Next comes the first prototype, built and tested. The planned price is $165. That&rsquo;s an estimate and it can change. The <a href="{{root}}socials.html">socials page</a> is the place to ask or to follow along.</p></div></details>
     <details class="faq-q" id="faq-novalabs"><summary>Why does it say &ldquo;formerly NovaLabs&rdquo;?</summary><div class="faq-a">
       <p>Phylax used to be called NovaLabs, and the two devices were the Nova D1 and Nova D2. The name changed to Phylax; the projects and the person behind them stayed the same, and old NovaLabs links lead here.</p></div></details>
   </div>

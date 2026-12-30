@@ -1,7 +1,7 @@
 # What the Phylax D2 is
 
-**Status: in development: designed, not built.** The schematic is done and checked against the datasheets, and an
-independent review of it is finished with its fixes applied. The NFC chip is now the ST25R3916,
+**Status: in development: designed, not built.** The schematic is done and checked against the datasheets,
+and no outside engineer has looked at it yet. The NFC chip is now the ST25R3916,
 the same one the Flipper Zero uses. The board is laid out and the case is drawn around it. No prototype has
 been built or ordered yet, and parts, size and dates can still change. The planned price is
 $165; it is an estimate and can change. [How it compares](https://phylaxlabs.app/compare) with similar devices.
@@ -11,7 +11,7 @@ The Phylax D2 is a prototype and is not for sale yet.
 {{fcc}}
 
 The Phylax D2 is the next device after the Phylax D1: one purpose-built board in a proper case, with more radios
-and better power than the D1. The Phylax D1 is usable today and stays a DIY prototype of
+and better power than the D1. The Phylax D1 is having its software rebuilt and stays a DIY prototype of
 off-the-shelf modules, delivered as an RPCortex package; from here on it gets software work. The
 [Phylax D2 page](https://phylaxlabs.app/d2) walks through the D2 part by part.
 
