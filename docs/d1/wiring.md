@@ -1,5 +1,8 @@
 # Pin maps
 
+> **You can't install the Phylax D1's software right now.** It's being rebuilt, and the new version will be back soon.
+> You can still gather and wire your parts. [Where it stands](status.md) has the details.
+
 Every pin of every board, in one place. Building your first one? [Wire it up](build.md) shows the same pins on a
 picture, and each [part](modules.md) has its own page. The [part picker](https://phylaxlabs.app/d1-parts) lists only the pins of
 the parts you choose.

@@ -1,5 +1,8 @@
 # Wire it up
 
+> **You can't install the Phylax D1's software right now.** It's being rebuilt, and the new version will be back soon.
+> You can still gather and wire your parts. [Where it stands](status.md) has the details.
+
 Start small: the screen, the knob and two buttons. Get those working, then add one part at a time. If
 something goes wrong, you will know which part did it.
 

@@ -45,7 +45,8 @@ page here says which is which. [What works today](status.md) has the full list.
 - **RPCortex** is its operating system, the way Windows runs a PC. It has its own site,
   [rpc.phylaxlabs.app](https://rpc.phylaxlabs.app).
 - The **Phylax D1** is a package for RPCortex, like an app on a phone. One command installs it. Remove it,
-  and you have an ordinary RPCortex board again.
+  and you have an ordinary RPCortex board again. It can't be installed right now, because
+  [it's being rebuilt](status.md).
 
 ## Use it well
 

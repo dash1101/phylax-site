@@ -1,5 +1,8 @@
 # Parts and prices
 
+> **You can't install the Phylax D1's software right now.** It's being rebuilt, and the new version will be back soon.
+> You can still gather and wire your parts. [Where it stands](status.md) has the details.
+
 You can start with the essentials and add the rest later. The software is the same either way. A
 part that is not there is simply marked as missing.
 
