@@ -23,6 +23,11 @@
       "key": "docs"
     },
     {
+      "label": "Questions",
+      "href": "faq.html",
+      "key": "faq"
+    },
+    {
       "label": "About",
       "href": "index.html#about"
     },
@@ -89,9 +94,13 @@
     {
       "label": "GitHub",
       "href": "https://github.com/dash1101"
+    },
+    {
+      "label": "Questions",
+      "href": "faq.html"
     }
   ],
-  "copyright": "An independent lab built by dash1101 &middot; &copy; 2026 Phylax LLC, formerly NovaLabs &middot; all rights reserved",
+  "copyright": "Made by dash1101 &middot; &copy; 2026 Phylax LLC, formerly NovaLabs &middot; all rights reserved",
   "url": "https://phylaxlabs.app/",
   "theme_color": "#0b0c0f",
   "moved": {

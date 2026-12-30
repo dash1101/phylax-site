@@ -1014,3 +1014,22 @@ a.g-who:hover { border-color: var(--red); }
   .dot-poses, .dot-gear { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } .dot-poses .dot-tile { height: 140px; }
 }
 @media (max-width: 389px) { .who-dot { display: none; } }          /* on the home page: only where it fits into the line */
+
+/* ---- a plain ground: no stars, one quiet light behind the top of the page ---- */
+body::before { background-image: radial-gradient(900px 520px at 78% -12%, rgb(var(--acc) / .07), transparent 72%); background-size: auto; }
+body::after { content: none; }
+[data-theme="light"] body::before { background-image: none; }
+
+/* ---- the front page: what works, what doesn't yet ---- */
+.hero-more { margin: 16px 0 0; max-width: 56ch; color: var(--dim); }
+.real-list { border-top: 1px solid var(--line); }
+.real-list > div { display: grid; grid-template-columns: minmax(0, 200px) minmax(0, 1fr); gap: 4px 28px; padding-block: 24px; border-bottom: 1px solid var(--line); }
+.real-list h3 { margin: 0; font-size: 1.25rem; }
+.real-list p { margin: 0; color: var(--dim); max-width: 64ch; }
+.real-list .gos { grid-column: 2; margin-top: 8px; display: flex; flex-wrap: wrap; gap: 6px 24px; }
+.faq-list + .tm-note, section + .tm-note { margin-top: 28px; }
+.real-list .st { color: var(--text); }
+.real-list .st.ok { color: var(--ok); }
+.real-list .st.redo { color: var(--warn); }
+.real-list .st.next { color: var(--next); }
+@media (max-width: 720px) { .real-list > div { grid-template-columns: minmax(0, 1fr); } .real-list .gos { grid-column: 1; } }

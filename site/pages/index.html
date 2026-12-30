@@ -8,14 +8,14 @@ path: index.html
 <main>
 <section class="wrap lab-hero" id="home">
   <div>
-    <div class="eyebrow"><span class="stripes" aria-hidden="true"><i></i><i></i><i></i></span>Independent research lab</div>
-    <h1>Software and hardware, built independently.</h1>
-    <p class="lede">Phylax is an independent research lab building software and hardware: an operating system for small boards, the handheld radio tools that run on it, and the desktop and web apps around them.</p>
+    <h1>A pocket radio tool, and the system that runs it.</h1>
+    <p class="lede">Garage remotes, key cards, Wi-Fi, weather sensors: they all talk over radio you can&rsquo;t see. The Phylax D2 is being designed to pick those signals up and show you what they&rsquo;re doing.</p>
+    <p class="hero-more">There&rsquo;s also the D1, a version you build yourself, and RPCortex, the operating system behind both. RPCortex runs on a $7 Raspberry Pi Pico 2 W today, and it&rsquo;s free to download.</p>
     <div class="actions">
-      <a class="btn btn-primary" href="#projects">See the projects</a>
-      <a class="btn btn-ghost" href="{{root}}d.html">Phylax D1 &amp; Phylax D2</a>
+      <a class="btn btn-primary" href="{{root}}d2-sim/">Try the D2&rsquo;s screen</a>
+      <a class="btn btn-ghost" href="{{root}}faq.html">What is this?</a>
     </div>
-    <p class="who">Independent &middot; <a href="https://github.com/dash1101" target="_blank" rel="noopener">github.com/dash1101</a><span class="who-dot"> &middot; <a href="{{root}}dot.html">Meet Dot</a></span></p>
+    <p class="who">Made by one person, <a href="https://github.com/dash1101" target="_blank" rel="noopener">dash1101</a><span class="who-dot"> &middot; <a href="{{root}}dot.html">Meet Dot</a></span></p>
   </div>
   <figure class="render glass">
     <picture data-light-alt="A render of the Phylax D2 prototype on a light ground: a handheld in a frosted see-through case, the circuit board showing faintly inside, with a color screen on its left showing the RPCortex home screen, a red D-pad, OK button and two round keys on its right, the Phylax logo on the raised end, and two antennas standing up from its top edge">
@@ -23,30 +23,57 @@ path: index.html
       <source type="image/webp" srcset="{{root}}img/d2/render/hero-smoke-900.webp 900w, {{root}}img/d2/render/hero-smoke-1800.webp 1800w, {{root}}img/d2/render/hero-smoke-2700.webp 2700w" sizes="(max-width: 900px) 94vw, 600px">
       <img src="{{root}}img/d2/render/hero-smoke-1800.jpg" width="1800" height="1200" alt="A render of the Phylax D2 prototype: a handheld in a smoky see-through black case, the circuit board showing inside, with a color screen on its left showing the RPCortex home screen, a metallic red D-pad, OK button and two round keys on its right, the Phylax logo on the raised end, and two black antennas standing up from its top edge" fetchpriority="high" decoding="async">
     </picture>
-    <figcaption>Phylax D2 &middot; concept render. Prototype, not for sale. This device has not been authorized as required by the rules of the Federal Communications Commission. This device is not, and may not be, offered for sale or lease, or sold or leased, until authorization is obtained.</figcaption>
+    <figcaption>Phylax D2. This is a computer picture, not a photo: the first prototype hasn&rsquo;t been built yet. Not for sale. This device has not been authorized as required by the rules of the Federal Communications Commission. This device is not, and may not be, offered for sale or lease, or sold or leased, until authorization is obtained.</figcaption>
   </figure>
 </section>
 
-<section class="wrap" aria-label="At a glance">
-  <div class="lab-facts glass">
-    <div><b>7</b><span>Projects</span></div>
-    <div><b>RPCortex v2</b><span>Release candidate</span></div>
-    <div><b>Phylax D1</b><span>Usable today &middot; DIY handheld</span></div>
-    <div><b>Phylax D2</b><span>In development</span></div>
+<section class="wrap sec" id="real">
+  <div class="sec-head"><h2>What&rsquo;s real today</h2><p>Some of this works now and some of it is still a plan. Here&rsquo;s which is which.</p></div>
+  <div class="real-list">
+    <div><h3>RPCortex</h3><p><b class="st ok">Works now.</b> It runs on real boards, and you can install it on a Raspberry Pi Pico or an ESP32-S3. The current version is a release candidate, so the last bugs are still being found.</p><p class="gos"><a class="go" href="https://rpc.phylaxlabs.app" target="_blank" rel="noopener">Get RPCortex &rarr;</a> <a class="go" href="https://github.com/dash1101/RPCortex" target="_blank" rel="noopener">Read its code &rarr;</a></p></div>
+    <div><h3>Phylax D1</h3><p><b class="st redo">Being rebuilt.</b> You can pick the parts and try its software in your browser. Its new software isn&rsquo;t out yet, so you can&rsquo;t install it on a board right now.</p><p class="gos"><a class="go" href="{{root}}d1-sim.html">Try it in your browser &rarr;</a> <a class="go" href="{{root}}d1.html">About the D1 &rarr;</a></p></div>
+    <div><h3>Phylax D2</h3><p><b class="st next">Designed, not built.</b> The circuit board and the case are finished on the computer, and the first prototype is next. Its software already runs in a simulator, with made-up signals.</p><p class="gos"><a class="go" href="{{root}}d2-sim/">Try it in your browser &rarr;</a> <a class="go" href="{{root}}d2.html">About the D2 &rarr;</a></p></div>
+  </div>
+</section>
+
+<section class="wrap sec" id="nova">
+  <div class="device-band">
+    <div>
+      <h2>Phylax D1 &amp; Phylax D2</h2>
+      <p class="lede" style="margin-top:18px">Two pocket tools for learning how wireless things work and for testing your own. You build the first one yourself. The second is a single device with more radios in it, and it&rsquo;s still being designed.</p>
+      <div class="duo">
+        <div class="card glass">
+          <div class="pills"><span class="pill next"><i></i>Software being rebuilt</span></div>
+          <h3>Phylax D1</h3>
+          <p>A DIY handheld built from off-the-shelf modules around a Raspberry Pi Pico 2 W, on a breadboard or in a printed case. You choose the screen, the controls and the radios, and it can grow from a few loose wires to a circuit board of your own. Its software is being rebuilt and will be back soon.</p>
+          <a class="go" href="{{root}}d1.html">The Phylax D1 &rarr;</a>
+        </div>
+        <div class="card glass">
+          <div class="pills"><span class="pill next"><i></i>In development</span></div>
+          <h3>Phylax D2</h3>
+          <p>One purpose-built board with dual-band Wi-Fi, two sub-GHz radios, LoRa, NFC, 125&nbsp;kHz, GPS and a hardware radio kill switch. The board and the case are designed, and the first prototype is next. Nothing has been built yet, and it is not for sale. This device has not been authorized as required by the rules of the Federal Communications Commission. This device is not, and may not be, offered for sale or lease, or sold or leased, until authorization is obtained.</p>
+          <div class="gos"><a class="go" href="{{root}}d2.html">Take the D2 apart &rarr;</a> <a class="go" href="{{root}}d2-features.html">See every feature &rarr;</a></div>
+        </div>
+      </div>
+    </div>
+    <figure class="render glass">
+      <picture>
+        <source type="image/avif" srcset="{{root}}img/d1/render/render-exploded-720.avif 720w, {{root}}img/d1/render/render-exploded-1200.avif 1200w" sizes="(max-width: 900px) 94vw, 480px">
+        <source type="image/webp" srcset="{{root}}img/d1/render/render-exploded-720.webp 720w, {{root}}img/d1/render/render-exploded-1200.webp 1200w" sizes="(max-width: 900px) 94vw, 480px">
+        <img src="{{root}}img/d1/render/render-exploded-720.jpg" width="720" height="750" alt="The Phylax D1 taken apart: the screen and knob above, the Pico 2 W and radio modules on a printed deck, the battery and case below" loading="lazy" decoding="async">
+      </picture>
+      <figcaption>Phylax D1, taken apart &middot; concept render</figcaption>
+    </figure>
   </div>
 </section>
 
 <section class="wrap sec" id="projects">
-  <div class="sec-head"><div class="eyebrow"><span class="stripes" aria-hidden="true"><i></i><i></i><i></i></span>Projects</div><h2>What the lab makes</h2><p>Some are software, some are hardware, and a few are both. Each one links to where it lives.</p></div>
+  <div class="sec-head"><h2>Everything else</h2><p>The system the devices run on, and some apps made along the way. They&rsquo;re all out now.</p></div>
   <div class="cards">
   <article class="card glass"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg>
     <div><div class="tag">Operating system</div><h3>RPCortex</h3></div>
-    <p>An operating system for the Raspberry Pi Pico family and the ESP32-S3, written in C++ with no interpreter. It has a real shell with pipes and scripting, user accounts, a package manager, Wi-Fi and over-the-air updates. On the RP2350, packages run in a sandbox, so a bad one costs you a command instead of the whole board. v2 &ldquo;Vela II&rdquo; is in release candidate, and the source is available.</p>
+    <p>An operating system for the Raspberry Pi Pico family and the ESP32-S3, written in C++ with no interpreter. You type commands to it from your computer, keep files on it, add apps and update it over Wi-Fi, a bit like a tiny Linux machine. The source is there to read.</p>
     <a class="go" href="https://rpc.phylaxlabs.app" target="_blank" rel="noopener">rpc.phylaxlabs.app &rarr;</a></article>
-  <article class="card glass"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="13" rx="3"/><rect x="5" y="9" width="8" height="7" rx="1"/><circle cx="17.5" cy="12.5" r="2"/><line x1="7" y1="6" x2="5" y2="2"/><line x1="11" y1="6" x2="11" y2="2"/></svg>
-    <div><div class="tag">Hardware &middot; Handhelds</div><h3>Phylax D1 &amp; Phylax D2</h3></div>
-    <p>Pocket multi-tools for radio tinkering and security research, running RPCortex. The Phylax D1 is usable today and stays a DIY handheld you build from off-the-shelf parts, installed as an RPCortex package. The Phylax D2 is still in development: one purpose-built board with a lot more radios.</p>
-    <div class="gos"><a class="go" href="{{root}}d1.html">Phylax D1 &rarr;</a> <a class="go" href="{{root}}d2.html">Phylax D2 &rarr;</a></div></article>
   <article class="card glass"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="6 9 9 12 6 15"/><line x1="12" y1="15" x2="17" y2="15"/></svg>
     <div><div class="tag">Desktop app &middot; Terminal</div><h3>RPCortex Studio</h3></div>
     <p>What you run on your computer to work with an RPCortex board over USB: a full-screen terminal app for its files, packages, firmware, logs and shell, plus the <code>rpc</code> command for scripts. If the board has no Wi-Fi, it can borrow your computer&rsquo;s connection while it&rsquo;s plugged in. Linux, macOS and Windows.</p>
@@ -70,39 +97,7 @@ path: index.html
   </div>
 </section>
 
-<section class="wrap sec" id="nova">
-  <div class="device-band">
-    <div>
-      <div class="eyebrow"><span class="stripes" aria-hidden="true"><i></i><i></i><i></i></span>Hardware</div>
-      <h2>Phylax D1 &amp; Phylax D2</h2>
-      <p class="lede" style="margin-top:18px">Two pocket multi-tools for radio tinkering, security research and poking at hardware you own. Both run RPCortex, so they share the same shell, packages and over-the-air updates.</p>
-      <div class="duo">
-        <div class="card glass">
-          <div class="pills"><span class="pill ok"><i></i>Usable today</span></div>
-          <h3>Phylax D1</h3>
-          <p>A DIY handheld built from off-the-shelf modules around a Raspberry Pi Pico 2 W, on a breadboard or in a printed case. It installs as an RPCortex package. That package is off the list while the software is rebuilt, and will be back soon. The hardware is mostly done, so most of what&rsquo;s left is software. The plan is for you to choose your own screen, controls and modules when you set it up.</p>
-          <a class="go" href="{{root}}d1.html">The Phylax D1 &rarr;</a>
-        </div>
-        <div class="card glass">
-          <div class="pills"><span class="pill next"><i></i>In development</span></div>
-          <h3>Phylax D2</h3>
-          <p>One purpose-built board with dual-band Wi-Fi, two sub-GHz radios, LoRa, NFC, 125&nbsp;kHz, GPS and a hardware radio kill switch. The board and the case are designed, and the first prototype is next. Nothing has been built yet, and it is not for sale. This device has not been authorized as required by the rules of the Federal Communications Commission. This device is not, and may not be, offered for sale or lease, or sold or leased, until authorization is obtained.</p>
-          <div class="gos"><a class="go" href="{{root}}d2.html">Take the D2 apart &rarr;</a> <a class="go" href="{{root}}d2-features.html">See every feature &rarr;</a></div>
-        </div>
-      </div>
-    </div>
-    <figure class="render glass">
-      <picture>
-        <source type="image/avif" srcset="{{root}}img/d1/render/render-exploded-720.avif 720w, {{root}}img/d1/render/render-exploded-1200.avif 1200w" sizes="(max-width: 900px) 94vw, 480px">
-        <source type="image/webp" srcset="{{root}}img/d1/render/render-exploded-720.webp 720w, {{root}}img/d1/render/render-exploded-1200.webp 1200w" sizes="(max-width: 900px) 94vw, 480px">
-        <img src="{{root}}img/d1/render/render-exploded-720.jpg" width="720" height="750" alt="The Phylax D1 taken apart: the screen and knob above, the Pico 2 W and radio modules on a printed deck, the battery and case below" loading="lazy" decoding="async">
-      </picture>
-      <figcaption>Phylax D1, taken apart &middot; concept render</figcaption>
-    </figure>
-  </div>
-</section>
-
 <section class="wrap sec" id="about">
-  <div class="about"><div><div class="eyebrow"><span class="stripes" aria-hidden="true"><i></i><i></i><i></i></span>About</div><h2>About Phylax</h2></div><div class="col"><p>Phylax is an independent lab run by one person, dash1101, who designs, builds and tests everything here and writes down what is learned along the way.</p><p>The focus is small machines: an operating system that fits on a microcontroller, handheld tools built on top of it, and the apps that make them nicer to live with. Each project page says what has run on real hardware, what has only been tested on a computer, and what is still planned.</p><p class="foot">Questions, ideas and hardware mods are always welcome on the <a href="{{root}}socials.html">socials page</a>.</p></div></div>
+  <div class="about"><div><h2>About Phylax</h2></div><div class="col"><p>Phylax is one person, dash1101, working on small devices and the software for them.</p><p>Each project page says what has run on real hardware, what has only been tested on a computer, and what is still planned. The <a href="{{root}}faq.html">questions page</a> covers the rest, in plain words.</p><p class="foot">Questions, ideas and hardware mods are always welcome on the <a href="{{root}}socials.html">socials page</a>.</p></div></div>
 </section>
 </main>
