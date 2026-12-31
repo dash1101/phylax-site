@@ -4,27 +4,48 @@ window_title: Phylax: handheld radio tools and the OS behind them
 description: Phylax is building the Phylax D1 & Phylax D2 handheld radio tools, and RPCortex, the operating system they run on, for the Raspberry Pi Pico family and the ESP32-S3.
 nav: home
 path: index.html
+styles: css/front.css
+scripts: js/front.js
 ---
 <main>
-<section class="wrap lab-hero" id="home">
-  <div>
+<section class="front" id="home">
+  <div class="wrap front-head">
     <h1>A pocket radio tool, and the system that runs it.</h1>
     <p class="lede">Garage remotes, key cards, Wi-Fi, weather sensors: they all talk over radio you can&rsquo;t see. The Phylax D2 is being designed to pick those signals up and show you what they&rsquo;re doing.</p>
-    <p class="hero-more">There&rsquo;s also the D1, a version you build yourself, and RPCortex, the operating system behind both. RPCortex runs on a $7 Raspberry Pi Pico 2 W today, and it&rsquo;s free to download.</p>
     <div class="actions">
       <a class="btn btn-primary" href="{{root}}d2.html">About the D2</a>
       <a class="btn btn-ghost" href="{{root}}faq.html">What is this?</a>
     </div>
-    <p class="who">Made by one person, <a href="{{root}}about.html">dash1101</a><span class="who-dot"> &middot; <a href="{{root}}dot.html">Meet Dot</a></span></p>
   </div>
-  <figure class="render glass">
-    <picture data-light-alt="A render of the Phylax D2 prototype on a light ground: a handheld in a frosted see-through case, the circuit board showing faintly inside, with a color screen on its left showing the RPCortex home screen, a red D-pad, OK button and two round keys on its right, the Phylax logo on the raised end, and two antennas standing up from its top edge">
-      <source type="image/avif" srcset="{{root}}img/d2/render/hero-smoke-900.avif 900w, {{root}}img/d2/render/hero-smoke-1800.avif 1800w, {{root}}img/d2/render/hero-smoke-2700.avif 2700w" sizes="(max-width: 900px) 94vw, 600px">
-      <source type="image/webp" srcset="{{root}}img/d2/render/hero-smoke-900.webp 900w, {{root}}img/d2/render/hero-smoke-1800.webp 1800w, {{root}}img/d2/render/hero-smoke-2700.webp 2700w" sizes="(max-width: 900px) 94vw, 600px">
-      <img src="{{root}}img/d2/render/hero-smoke-1800.jpg" width="1800" height="1200" alt="A render of the Phylax D2 prototype: a handheld in a smoky see-through black case, the circuit board showing inside, with a color screen on its left showing the RPCortex home screen, a metallic red D-pad, OK button and two round keys on its right, the Phylax logo on the raised end, and two black antennas standing up from its top edge" fetchpriority="high" decoding="async">
-    </picture>
-    <figcaption>Phylax D2. This is a computer picture, not a photo: the first prototype hasn&rsquo;t been built yet. Not for sale. This device has not been authorized as required by the rules of the Federal Communications Commission. This device is not, and may not be, offered for sale or lease, or sold or leased, until authorization is obtained.</figcaption>
+  <figure class="front-fig">
+    <div class="front-stage" data-no-cat>
+      <div class="front-world">
+        {{front_scene}}
+        <canvas aria-hidden="true"></canvas>
+        <div class="front-d2">
+          <img class="on-dark-only" src="{{root}}img/d2/front/d2-1280.webp" srcset="{{root}}img/d2/front/d2-640.webp 640w, {{root}}img/d2/front/d2-1280.webp 1280w" sizes="(max-width: 820px) 96vw, 44vw" width="1280" height="1235" alt="A render of the Phylax D2 prototype lying on the table: a handheld in a see-through case with a color screen, a red D-pad and two antennas standing up from its top edge" fetchpriority="high" decoding="async">
+          <img class="on-light-only" src="{{root}}img/d2/front/d2-1280-light.webp" srcset="{{root}}img/d2/front/d2-640-light.webp 640w, {{root}}img/d2/front/d2-1280-light.webp 1280w" sizes="(max-width: 820px) 96vw, 44vw" width="1280" height="1235" alt="A render of the Phylax D2 prototype lying on the table: a handheld in a see-through case with a color screen, a red D-pad and two antennas standing up from its top edge" loading="lazy" decoding="async">
+          <div class="front-screen" aria-hidden="true"><span data-for="weather"><img class="on-dark-only" src="{{root}}img/d2/features/sensors.webp" width="320" height="240" alt="" loading="lazy" decoding="async"><img class="on-light-only" src="{{root}}img/d2/features/sensors-light.webp" width="320" height="240" alt="" loading="lazy" decoding="async"></span><span data-for="wifi"><img class="on-dark-only" src="{{root}}img/d2/features/wifi.webp" width="320" height="240" alt="" loading="lazy" decoding="async"><img class="on-light-only" src="{{root}}img/d2/features/wifi-light.webp" width="320" height="240" alt="" loading="lazy" decoding="async"></span><span data-for="tv"><img class="on-dark-only" src="{{root}}img/d2/front/tv.webp" width="320" height="240" alt="" loading="lazy" decoding="async"><img class="on-light-only" src="{{root}}img/d2/front/tv-light.webp" width="320" height="240" alt="" loading="lazy" decoding="async"></span><span data-for="card"><img class="on-dark-only" src="{{root}}img/d2/features/lf.webp" width="320" height="240" alt="" loading="lazy" decoding="async"><img class="on-light-only" src="{{root}}img/d2/features/lf-light.webp" width="320" height="240" alt="" loading="lazy" decoding="async"></span><span data-for="garage"><img class="on-dark-only" src="{{root}}img/d2/front/garage.webp" width="320" height="240" alt="" loading="lazy" decoding="async"><img class="on-light-only" src="{{root}}img/d2/front/garage-light.webp" width="320" height="240" alt="" loading="lazy" decoding="async"></span></div>
+        </div>
+        <p class="front-tag" aria-hidden="true"><b></b><span></span></p>
+      </div>
+    </div>
+    <figcaption class="wrap">Phylax D2. This is a computer picture, not a photo: the first prototype hasn&rsquo;t been built yet. Not for sale. This device has not been authorized as required by the rules of the Federal Communications Commission. This device is not, and may not be, offered for sale or lease, or sold or leased, until authorization is obtained.</figcaption>
   </figure>
+  <div class="wrap">
+    <ul class="front-list">
+      <li data-thing="garage"><b>Garage remote</b> <span>315 MHz</span><p>Silent until you press it. Then it sends one short message, a few times over.</p></li>
+      <li data-thing="card"><b>Key card</b> <span>125 kHz</span><p>No battery inside. A reader has to wake it up, from very close. Newer cards use 13.56&nbsp;MHz.</p></li>
+      <li data-thing="wifi"><b>Wi-Fi router</b> <span>2.4 and 5 GHz</span><p>Never quiet. It calls out its name about ten times a second, even when nobody is online.</p></li>
+      <li data-thing="weather"><b>Weather sensor</b> <span>433 MHz</span><p>One short burst with the temperature, then nothing for half a minute or so.</p></li>
+      <li data-thing="tv"><b>TV remote</b> <span>Infrared</span><p>Not radio at all. It blinks a light that your eyes can&rsquo;t see.</p></li>
+    </ul>
+    <p class="front-note">The signals are drawn, not measured, and slowed down a lot. The size of the rings is in proportion: one wave from the garage remote is almost eight times as long as one from the router. The pictures on the D2&rsquo;s screen come from its simulator. <button type="button" class="front-pause" hidden>Pause the waves</button></p>
+    <div class="front-more">
+      <p class="hero-more">There&rsquo;s also the D1, a version you build yourself, and RPCortex, the operating system behind both. RPCortex runs on a $7 Raspberry Pi Pico 2 W today, and it&rsquo;s free to download.</p>
+      <p class="who">Made by one person, <a href="{{root}}about.html">dash1101</a><span class="who-dot"> &middot; <a href="{{root}}dot.html">Meet Dot</a></span></p>
+    </div>
+  </div>
 </section>
 
 <section class="wrap sec" id="real">
@@ -60,6 +81,11 @@ path: index.html
     <a href="{{root}}docs/d1/build.html" aria-label="Open the wiring guide">{{wiring_art}}</a>
     <figcaption>The start of a D1: a screen, a knob and two buttons on a Pico 2 W. <a href="{{root}}docs/d1/build.html">Wiring guide</a></figcaption>
   </figure>
+  </div>
+  <div class="meter-box">
+    <h3>Why the D2 needs so many radios</h3>
+    <p>Every kind of signal has a wave of its own length, and one radio can&rsquo;t cover them all. Each line below is the same one meter of air. At the right is how long a single wave is.</p>
+    {{front_meter}}
   </div>
 </section>
 

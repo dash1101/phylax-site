@@ -293,6 +293,10 @@ class Site:
         for s in meta.get("scripts", "").split():
             scripts += '<script src="%s%s"></script>' % (root, s)
         styles = '<link rel="stylesheet" href="%s%s">' % (root, meta["styles"]) if meta.get("styles") else ""     # a page's own
+        for mark, name in (("{{front_scene}}", "front.svg"), ("{{front_meter}}", "front-meter.html")):      # drawn by site/front_scene.py
+            if mark in body:
+                with open(os.path.join(HERE, "data", name), encoding="utf-8") as f:
+                    body = body.replace(mark, f.read().strip())
         if "{{wiring_art}}" in body or "{{pico}}" in body:
             body = body.replace("{{wiring_art}}", docs_parts.wiring_art()).replace("{{pico}}", docs_parts.pico())
         body = body.replace("<main>", '<main id="main">', 1)
