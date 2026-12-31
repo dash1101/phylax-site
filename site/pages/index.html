@@ -35,12 +35,12 @@ scripts: js/front.js
   <div class="wrap">
     <ul class="front-list">
       <li data-thing="garage"><b>Garage remote</b> <span>315 MHz</span><p>Silent until you press it. Then it sends one short message, a few times over.</p></li>
-      <li data-thing="card"><b>Key card</b> <span>125 kHz</span><p>No battery inside. A reader has to wake it up, from very close. Newer cards use 13.56&nbsp;MHz.</p></li>
+      <li data-thing="card"><b>Key card</b> <span>125 kHz</span><p>No battery inside. A reader has to wake it up, from very close; the lines around it are the reader&rsquo;s field. Newer cards use 13.56&nbsp;MHz.</p></li>
       <li data-thing="wifi"><b>Wi-Fi router</b> <span>2.4 and 5 GHz</span><p>Never quiet. It calls out its name about ten times a second, even when nobody is online.</p></li>
       <li data-thing="weather"><b>Weather sensor</b> <span>433 MHz</span><p>One short burst with the temperature, then nothing for half a minute or so.</p></li>
       <li data-thing="tv"><b>TV remote</b> <span>Infrared</span><p>Not radio at all. It blinks a light that your eyes can&rsquo;t see.</p></li>
     </ul>
-    <p class="front-note">The signals are drawn, not measured, and slowed down a lot. The size of the rings is in proportion: one wave from the garage remote is almost eight times as long as one from the router. The pictures on the D2&rsquo;s screen come from its simulator. <button type="button" class="front-pause" hidden>Pause the waves</button></p>
+    <p class="front-note">The signals are drawn, not measured, and slowed down a lot. The rings of the router, the weather sensor and the garage remote are in proportion: one wave from the garage remote is almost eight times as long as one from the router. The key card and the TV remote are only sketched. The pictures on the D2&rsquo;s screen come from its simulator. <button type="button" class="front-pause" hidden>Pause the waves</button></p>
     <div class="front-more">
       <p class="hero-more">There&rsquo;s also the D1, a version you build yourself, and RPCortex, the operating system behind both. RPCortex runs on a $7 Raspberry Pi Pico 2 W today, and it&rsquo;s free to download.</p>
       <p class="who">Made by one person, <a href="{{root}}about.html">dash1101</a><span class="who-dot"> &middot; <a href="{{root}}dot.html">Meet Dot</a></span></p>

@@ -17,14 +17,14 @@
   // where each name stands, beside its thing: from the middle of the thing, on the wide drawing and on a phone
   var THINGS = [
     { id: 'weather', wide: [-52, 88], tall: [-62, 92] }, { id: 'wifi', wide: [-60, 78], tall: [-70, 82] },
-    { id: 'tv', wide: [-70, 42], tall: [172, 44], aim: [105, -18] }, { id: 'garage', wide: [92, -78], tall: [-70, 68] }, { id: 'card', wide: [-86, -88], tall: [-60, -114] }
+    { id: 'tv', wide: [-70, 42], tall: [172, 44], aim: [105, -18] }, { id: 'garage', wide: [92, -78], tall: [-96, 62] }, { id: 'card', wide: [-86, -88], tall: [-60, -114] }
   ];
 
   var GLSL = [
     'precision highp float;',
     'uniform vec2 off; uniform float k; uniform mat3 inv; uniform vec3 lens; uniform float edge; uniform vec3 red, amber, veil; uniform vec2 dim;',
     'uniform vec2 at[5]; uniform vec2 on[5];',      // where on the table; how much of it shows, and its own clock
-    'const float V = 32.;',                         // millimetres a second, for all of them
+    'const float V = 27.;',                         // millimetres a second, for all of them
     // one set of rings: a soft swell and a fine line on its crest. They thin out as they go
     'float rings(float d, float t, float len, float px){ float x = (d - V * t) / len, c = .5 + .5 * cos(6.2832 * x), q = abs(fract(x + .5) - .5) * len;',
     '  return (.5 * c * c * c + .75 * (1. - smoothstep(px * .5, px * 1.6, q))) / (1. + d * .011); }',
@@ -41,7 +41,7 @@
     // the TV remote: light, straight ahead, in pulses
     '  vec2 w = m - at[2]; d = length(w); t = on[2].y; float ang = dot(w / max(d, .01), vec2(.9848, -.1736));',
     '  float beam = smoothstep(.86, .985, ang) * smoothstep(0., 5., d) / (1. + d * .009);',
-    '  a += on[2].x * beam * (.4 + .6 * smoothstep(.25, .45, abs(fract((d - 60. * t) / 17.) - .5)) * step(.3, fract((d - 60. * t) / 85.)));',
+    '  a += on[2].x * beam * (.4 + .6 * smoothstep(.25, .45, abs(fract((d - 48. * t) / 17.) - .5)) * step(.3, fract((d - 48. * t) / 85.)));',
     // the key card: no wave leaves it. The field of a reader, close around its coil
     '  w = m - at[3]; w = vec2(dot(w, vec2(.9397, -.342)), dot(w, vec2(.342, .9397))); vec2 b = abs(w) - vec2(17., 9.); d = length(max(b, 0.)) + min(max(b.x, b.y), 0.); d = max(d, 0.); t = on[3].y;',
     '  e = sqrt(d) * 1.25; r += on[3].x * exp(-d * .042) * (.7 + .3 * sin(t * 1.7)) * (.22 + 1. * (1. - smoothstep(.02, .16, abs(fract(e + .5) - .5)))) * step(.05, d);',
@@ -90,7 +90,7 @@
     t.screen = panel.querySelector('[data-for="' + t.id + '"]'); t.show = 0; t.clock = 0;
     btn.addEventListener('click', function () {
       // on a phone the table may be out of sight above the list: whoever asks for a thing gets to see it
-      fresh(); if (box.bottom < innerHeight * .55) stage.scrollIntoView({ block: 'center' });
+      fresh(); if (box.bottom < innerHeight * .55) stage.scrollIntoView({ block: 'center', behavior: 'instant' });
       go(i);
     });
     btn.addEventListener('focus', function () { if (btn.matches(':focus-visible')) go(i); });
@@ -143,7 +143,7 @@
     tag.style.transform = 'translate(' + (t.mid[0] + q[0]) / k + 'px,' + (t.mid[1] + q[1]) / k + 'px)';
   }
   function aim(i) { var t = THINGS[i], q = t.aim || [0, 0]; to.x = t.mid[0] + q[0]; to.y = t.mid[1] + q[1]; }
-  function go(i) { byHand = true; aim(i); pick(); wake(); }
+  function go(i) { byHand = true; left = scrollY; aim(i); pick(); wake(); }
 
   // ---- drawing ----
   function draw() {
@@ -180,15 +180,28 @@
   function wake() { if (!frame && seen && !document.hidden) { last = performance.now() - 16; frame = requestAnimationFrame(tick); } }
 
   // ---- what moves the circle ----
-  function point(e) { to.x = (e.clientX - box.left) * k; to.y = (e.clientY - box.top) * k; byHand = true; pick(); wake(); }
+  function point(e) { left = scrollY; to.x = (e.clientX - box.left) * k; to.y = (e.clientY - box.top) * k; byHand = true; pick(); wake(); }
   function fresh() { box = world.getBoundingClientRect(); }
   stage.addEventListener('pointerenter', fresh);
-  stage.addEventListener('pointerdown', function (e) { fresh(); point(e); });
-  stage.addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse') fresh(); point(e); });
+  // A finger that goes up or down is scrolling, and the circle goes on following the page. Only a tap, or a finger that
+  // goes sideways, takes the circle; it goes back to the scrolling once the page has moved on a little.
+  var finger = null, left = 0;
+  stage.addEventListener('pointerdown', function (e) { fresh(); finger = e.pointerType === 'mouse' ? null : { x: e.clientX, y: e.clientY, drags: false }; });
+  stage.addEventListener('pointermove', function (e) {
+    if (e.pointerType !== 'mouse') {
+      if (!finger) return;
+      if (!finger.drags && Math.abs(e.clientX - finger.x) < 10 + Math.abs(e.clientY - finger.y)) return;
+      finger.drags = true;
+    }
+    fresh(); point(e);
+  });
+  stage.addEventListener('click', function (e) { fresh(); point(e); });
+  stage.addEventListener('pointercancel', function () { finger = null; });
   stage.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse' && cur >= 0) go(cur); });
   // on a phone the page scrolls by, and the circle goes from thing to thing, resting at each
   function scrolled() {
-    if (!tall || byHand || !seen) return;
+    if (byHand && tall && Math.abs(scrollY - left) > 90) byHand = false;
+    if (!tall || byHand || !seen || less.matches) return;
     fresh();
     var a = innerHeight * .72, b = innerHeight * .1, mid = box.top + box.height * .3, x = Math.max(0, Math.min(.9999, (a - mid) / (a - b))) * 4;
     var i = Math.floor(x), f = Math.max(0, Math.min(1, (x - i - .3) / .4)), p = THINGS[order[i]].mid, q = THINGS[order[i + 1]].mid;
