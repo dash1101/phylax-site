@@ -155,3 +155,13 @@
   document.addEventListener('mouseover', early, { passive: true });
   document.addEventListener('touchstart', early, { passive: true });
 })();
+
+// A link to one question opens it.
+(function () {
+  function open() {
+    var id = decodeURIComponent(location.hash.slice(1)), el = id && document.getElementById(id);
+    if (el && el.tagName === 'DETAILS' && !el.open) { el.open = true; el.scrollIntoView(); }
+  }
+  addEventListener('hashchange', open);
+  open();
+})();

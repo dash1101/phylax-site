@@ -9,8 +9,11 @@ path: faq.html
   <h1>FAQ</h1>
   <p class="lede">No part numbers needed. If yours isn&rsquo;t here, ask on the <a href="{{root}}socials.html">socials page</a>.</p>
 </section>
-<section class="wrap">
-  <div class="faq-list">
+<section class="wrap faq-page">
+  <nav class="faq-jump" aria-label="Groups of questions"><a class="btn btn-ghost" href="#basics">Basics</a><a class="btn btn-ghost" href="#d2">D2</a><a class="btn btn-ghost" href="#d1">D1</a><a class="btn btn-ghost" href="#rpcortex">RPCortex</a><a class="btn btn-ghost" href="#radio">Radio</a><a class="btn btn-ghost" href="#money">Buying and support</a></nav>
+  <div class="faq-group" id="basics">
+    <h2>The basics</h2>
+    <div class="faq-list">
     <details class="faq-q" id="what" open><summary>So what is this?</summary><div class="faq-a">
       <p>Three things that belong together. The <b>Phylax D2</b> is a pocket device for picking up and studying the wireless signals around you, like remotes, key cards, sensors and Wi-Fi. The <b>Phylax D1</b> does a smaller version of that job, and you build it yourself from parts anyone can buy. <b>RPCortex</b> is the software both of them run on, the way a phone runs Android or iOS.</p></div></details>
     <details class="faq-q" id="real"><summary>Does any of it exist yet?</summary><div class="faq-a">
@@ -28,10 +31,92 @@ path: faq.html
       <p>It&rsquo;s the same kind of tool, yes. The <a href="{{root}}compare.html">comparison page</a> goes through the differences, including what the Flipper does better.</p></div></details>
     <details class="faq-q" id="hacking"><summary>Is it a hacking tool?</summary><div class="faq-a">
       <p>It&rsquo;s closer to a locksmith&rsquo;s practice set. It&rsquo;s for learning, and for testing things you own or have permission to test.</p></div></details>
-    <details class="faq-q" id="buy"><summary>Can I buy one?</summary><div class="faq-a">
-      <p>Not yet. The D2 isn&rsquo;t for sale and nobody can order it. You can say <a href="{{root}}want.html">I want one</a>, which costs nothing and isn&rsquo;t an order. RPCortex is a free download.</p></div></details>
+    </div>
+  </div>
+  <div class="faq-group" id="d2">
+    <h2>The Phylax D2</h2>
+    <p>These open on the D2&rsquo;s own page.</p>
+    <ul class="faq-links">
+      <li><a href="{{root}}d2.html#faq-what">What is the Phylax D2?</a></li>
+      <li><a href="{{root}}d2.html#faq-who">Who is it for?</a></li>
+      <li><a href="{{root}}d2.html#faq-more">What else can it do?</a></li>
+      <li><a href="{{root}}d2.html#faq-touch">Does it have a touchscreen?</a></li>
+      <li><a href="{{root}}d2.html#faq-water">Is it waterproof?</a></li>
+      <li><a href="{{root}}d2.html#faq-buy">Is it for sale yet?</a></li>
+    </ul>
+  </div>
+  <div class="faq-group" id="d1">
+    <h2>The Phylax D1</h2>
+    <p>These open on the D1&rsquo;s own page.</p>
+    <ul class="faq-links">
+      <li><a href="{{root}}d1.html#faq-what">What is the Phylax D1?</a></li>
+      <li><a href="{{root}}d1.html#faq-does">What can it do?</a></li>
+      <li><a href="{{root}}d1.html#faq-software">What software does it run?</a></li>
+      <li><a href="{{root}}d1.html#faq-build">Is it hard to build?</a></li>
+      <li><a href="{{root}}d1.html#faq-cost">How much does it cost?</a></li>
+      <li><a href="{{root}}d1.html#faq-finished">Is it finished?</a></li>
+      <li><a href="{{root}}d1.html#faq-d2">How is it different from the Phylax D2?</a></li>
+    </ul>
+  </div>
+  <div class="faq-group" id="rpcortex">
+    <h2>RPCortex</h2>
+    <div class="faq-list">
+    <details class="faq-q" id="rpc-what"><summary>What can I do with RPCortex?</summary><div class="faq-a">
+      <p>You plug the board into a computer, open a terminal and type commands. It keeps files, connects to Wi-Fi, downloads apps, runs scripts at a set time and has accounts with passwords. It&rsquo;s a small computer you can poke at, on a board that costs a few dollars.</p>
+      <p>You can <a href="https://rpc.phylaxlabs.app/try" target="_blank" rel="noopener">try its command line in your browser</a> before you buy anything.</p>
+</div></details>
+    <details class="faq-q" id="rpc-board"><summary>Which board should I get?</summary><div class="faq-a">
+      <p>The Raspberry Pi Pico 2 W. It has Wi-Fi, the most memory of the four Picos, and it&rsquo;s the one tested the most. The other Picos and one ESP32-S3 board work too, with some limits. <a href="{{root}}docs/rpcortex/boards.html">Pick a board</a> compares them.</p>
+</div></details>
+    <details class="faq-q" id="rpc-code"><summary>Do I need to know how to code?</summary><div class="faq-a">
+      <p>No. Installing it means dragging one file onto the board, and the <a href="{{root}}docs/rpcortex/index.html">guides</a> show every command you need. If you do write code, you can make your own apps for it.</p>
+</div></details>
+    <details class="faq-q" id="rpc-break"><summary>Can I break my Pico with it?</summary><div class="faq-a">
+      <p>Not by installing it. Every Pico has a small start program that can&rsquo;t be erased. Hold the BOOTSEL button while you plug the board in, and you can always put something else on it. Installing does replace what was on the board, so copy your files off first.</p>
+      <p>Wiring is different. A wrong wire can damage a board or a part, so unplug the cable first and check it twice.</p>
+</div></details>
+    <details class="faq-q" id="rpc-wifi"><summary>My board has no Wi-Fi. Does it still work?</summary><div class="faq-a">
+      <p>Yes. A Pico or Pico 2 can use the internet of the computer it&rsquo;s plugged into. <a href="{{root}}docs/rpcortex/no-wifi.html">Here&rsquo;s how</a>.</p>
+</div></details>
+    <details class="faq-q" id="rpc-stable"><summary>Is it finished?</summary><div class="faq-a">
+      <p>Almost. It&rsquo;s a release candidate, which means the features are in and the last bugs are being found. The stable version is planned for the first quarter of 2027. <a href="{{root}}docs/rpcortex/limits.html">Known limits</a> lists what doesn&rsquo;t work yet.</p>
+</div></details>
+    <details class="faq-q" id="rpc-open"><summary>Is it open source?</summary><div class="faq-a">
+      <p>You can read all of the source code, but it isn&rsquo;t open source: the license has its own rules. It&rsquo;s in the <a href="https://github.com/dash1101/RPCortex/blob/main/LICENSE" target="_blank" rel="noopener">LICENSE file</a>.</p>
+</div></details>
+    <details class="faq-q" id="rpc-data"><summary>Does it send my data anywhere?</summary><div class="faq-a">
+      <p>Not to Phylax. Your files, accounts and saved Wi-Fi networks stay on the board. On Wi-Fi it may set its clock from a public time server and fetch missing parts of the system from GitHub. Everything else connects only when you run it. The <a href="{{root}}privacy.html">privacy page</a> has the details.</p>
+</div></details>
+    </div>
+  </div>
+  <div class="faq-group" id="radio">
+    <h2>Radio and the rules</h2>
+    <div class="faq-list">
     <details class="faq-q" id="words"><summary>What do all those words mean?</summary><div class="faq-a">
       <p><b>Sub-GHz</b> is the kind of radio that garage remotes, doorbells and weather sensors use. <b>LoRa</b> is radio for small messages over long distances, without phone service. <b>NFC</b> is what tap cards and phone payments use. <b>125 kHz</b> is what older building fobs use. A <b>microcontroller</b> is a small, cheap computer on one chip. The <b>Raspberry Pi Pico 2 W</b> is a board with one on it. A <b>simulator</b> is a copy of the device that runs in your browser.</p></div></details>
+    <details class="faq-q" id="legal"><summary>Is this legal?</summary><div class="faq-a">
+      <p>Listening and learning with your own things is fine in most places. Sending is where the rules start: each country decides which frequencies anyone may use, and how strongly. Check yours, and only test things you own or have permission to test.</p>
+</div></details>
+    <details class="faq-q" id="phone"><summary>Why can&rsquo;t a phone do this?</summary><div class="faq-a">
+      <p>A phone has Wi-Fi, Bluetooth, GPS and often NFC, but it has no radio for garage remotes, weather sensors or LoRa messages. That takes different chips and a different antenna.</p>
+</div></details>
+    <details class="faq-q" id="lora"><summary>How far does LoRa reach?</summary><div class="faq-a">
+      <p>It depends mostly on what stands between the two radios. Hills and buildings shorten it a lot, and height helps more than anything. The D2&rsquo;s range hasn&rsquo;t been measured, because there&rsquo;s no D2 to measure yet.</p>
+</div></details>
+    </div>
+  </div>
+  <div class="faq-group" id="money">
+    <h2>Buying, supporting, reporting</h2>
+    <div class="faq-list">
+    <details class="faq-q" id="buy"><summary>Can I buy one?</summary><div class="faq-a">
+      <p>Not yet. The D2 isn&rsquo;t for sale and nobody can order it. You can say <a href="{{root}}want.html">I want one</a>, which costs nothing and isn&rsquo;t an order. RPCortex is a free download.</p></div></details>
+    <details class="faq-q" id="support"><summary>How can I support it?</summary><div class="faq-a">
+      <p>Trying RPCortex and saying what went wrong helps the most. If you&rsquo;d like to give money, the <a href="{{root}}donate.html">donate page</a> has GitHub Sponsors and Ko-fi. A donation is a gift. It doesn&rsquo;t reserve or buy a D2.</p>
+</div></details>
+    <details class="faq-q" id="bug"><summary>I found a bug. Where do I send it?</summary><div class="faq-a">
+      <p>For RPCortex, open an issue on <a href="https://github.com/dash1101/RPCortex/issues" target="_blank" rel="noopener">GitHub</a>. For anything else, any way on the <a href="{{root}}socials.html">socials page</a> works. Say which board and version you have, and what you did just before.</p>
+</div></details>
+    </div>
   </div>
 </section>
 <section class="wrap tm-note">

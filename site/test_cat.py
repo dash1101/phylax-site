@@ -207,12 +207,14 @@ def main():
         ok("text is selected straight through him", len(g.evaluate("String(getSelection())")) > 15, g.evaluate("String(getSelection())"))
         g.mouse.click(5, 400)
         x, y = g.evaluate(hold, ".actions .btn-ghost")
+        goes = g.evaluate("document.querySelector('.actions .btn-ghost').href").rstrip("/")
+        here = g.url.rstrip("/")
         g.mouse.click(x, y)
         for i in range(50):
-            if g.url.rstrip("/").endswith("/d"):
+            if g.url.rstrip("/") == goes != here:
                 break
             g.wait_for_timeout(100)
-        ok("a button under him works", g.url.rstrip("/").endswith("/d"), g.url)
+        ok("a button under him works", g.url.rstrip("/") == goes != here, g.url)
         g.context.close()
         g = page("", **phone)
         wait_for_him(g, 60)

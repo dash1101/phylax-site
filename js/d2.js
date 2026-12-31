@@ -29,6 +29,7 @@
   var rail = [].slice.call(document.querySelectorAll('.d2-rail a'));
   var railNav = document.querySelector('.d2-rail');
   var capN = stage.querySelector('.stage-n'), capT = stage.querySelector('.stage-t');
+  var stepping = false, along = 0;       // a phone shows one part at a time; along: how far its screens have played, 0 to 1
   var current = null, viewer = null, tops = [], heights = [], stillName = 'hero', noModel = false, asked = {};
 
   function info(ch) {
@@ -88,7 +89,8 @@
   function progress(ch) {
     var i = chapters.indexOf(ch);
     if (i < 0 || !heights[i]) return 0;
-    var line = window.innerHeight * (narrow.matches ? .66 : .5);
+    if (stepping) return along;
+    var line = window.innerHeight * .5;
     return clamp((window.scrollY + line - tops[i]) / heights[i]);
   }
   var queued = false;
@@ -98,19 +100,80 @@
     requestAnimationFrame(function () { queued = false; if (viewer && current) viewer.progress(progress(current)); else if (noModel) setFlat(current); });
   }, { passive: true });
 
-  // which chapter is on the reading line: mid-screen on a wide screen, below the pinned stage on a phone
+  // which chapter is on the reading line, on a wide screen
   var io = null;
   function watch() {
     if (io) io.disconnect();
+    if (stepping) return;
     io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) { if (e.isIntersecting) show(e.target); });
-    }, { rootMargin: narrow.matches ? '-62% 0px -30% 0px' : '-45% 0px -45% 0px' });
+    }, { rootMargin: '-45% 0px -45% 0px' });
     chapters.forEach(function (c) { io.observe(c); });
   }
-  measure();
-  watch();
+  /* ---- a phone: one part at a time, with Back, Next, a list and a swipe ---- */
+  var bar2 = document.createElement('div'), list = document.createElement('select'), play = 0;
+  function key(cls, label, text) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'step-b ' + cls; b.setAttribute('aria-label', label); b.textContent = text;
+    return b;
+  }
+  var back = key('step-back', 'The part before', '\u2039'), next = key('step-next', 'The next part', '\u203a');
+  bar2.className = 'step-bar';
+  list.setAttribute('aria-label', 'Choose a part');
+  chapters.forEach(function (c, i) { list.add(new Option((i + 1) + ' of ' + chapters.length + ' \u00b7 ' + c.getAttribute('data-title'), i)); });
+  [back, list, next].forEach(function (n) { bar2.appendChild(n); });
+  stage.parentNode.insertAdjacentElement('afterend', bar2);
+  function go(i) {
+    if (i < 0 || i >= chapters.length) return;
+    along = 0;
+    show(chapters[i]);
+    list.value = i;
+    back.disabled = i === 0; next.disabled = i === chapters.length - 1;
+    clearInterval(play);
+    // a part with several screens, or the kill switch, plays through them once
+    if (/ /.test(info(chapters[i]).s) || info(chapters[i]).kill) play = setInterval(function () {
+      along = Math.min(1, along + .025);
+      if (viewer) viewer.progress(along); else if (noModel) setFlat(current);
+      if (along >= 1) clearInterval(play);
+    }, 300);
+  }
+  function here() { return Math.max(0, chapters.indexOf(current)); }
+  function setMode() {
+    stepping = narrow.matches;
+    tour.classList.toggle('steps', stepping);
+    clearInterval(play);
+    watch(); measure();
+    if (stepping) go(here());
+  }
+  back.addEventListener('click', function () { go(here() - 1); });
+  next.addEventListener('click', function () { go(here() + 1); });
+  list.addEventListener('change', function () { go(+list.value); });
+  var from = null, texts = tour.querySelector('.chapters');
+  texts.addEventListener('touchstart', function (e) { from = e.touches.length === 1 ? [e.touches[0].clientX, e.touches[0].clientY] : null; }, { passive: true });
+  texts.addEventListener('touchend', function (e) {
+    if (!stepping || !from) return;
+    var x = e.changedTouches[0].clientX - from[0], y = e.changedTouches[0].clientY - from[1];
+    from = null;
+    if (Math.abs(x) > 48 && Math.abs(x) > 1.8 * Math.abs(y)) go(here() + (x < 0 ? 1 : -1));
+  }, { passive: true });
+  // a link to a part: it opens in the tour, since the others are not on the page to scroll to
+  function toPart(hash) {
+    var ch = /^#part-\d+$/.test(hash) && document.querySelector(hash), i = chapters.indexOf(ch);
+    if (!stepping || i < 0) return false;
+    go(i);
+    tour.scrollIntoView({ behavior: reduce.matches ? 'auto' : 'smooth', block: 'start' });
+    return true;
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#part-"]');
+    if (a && toPart(a.getAttribute('href'))) { e.preventDefault(); history.replaceState(history.state, '', a.getAttribute('href')); }
+  });
+  window.addEventListener('hashchange', function () { toPart(location.hash); });
+
   show(chapters[0]);
-  on(narrow, function () { watch(); measure(); });
+  setMode();
+  toPart(location.hash);
+  on(narrow, setMode);
   window.addEventListener('resize', measure);
   if (window.ResizeObserver) new ResizeObserver(measure).observe(tour);
 

@@ -9,10 +9,10 @@
     },
     {
       "name": "GitHub Sponsors",
-      "tag": "Monthly",
+      "tag": "One time or monthly",
       "text": "For anyone who already lives on GitHub. Sponsor from the account you have.",
       "button": "Sponsor on GitHub",
-      "url": ""
+      "url": "https://github.com/sponsors/dash1101"
     }
   ]
 }
