@@ -9,7 +9,7 @@
   },
   "nav": [
     {
-      "label": "Phylax D",
+      "label": "Devices",
       "href": "d.html",
       "key": "d",
       "also": [
@@ -23,13 +23,14 @@
       "key": "docs"
     },
     {
-      "label": "Questions",
+      "label": "FAQ",
       "href": "faq.html",
       "key": "faq"
     },
     {
       "label": "About",
-      "href": "index.html#about"
+      "href": "about.html",
+      "key": "about"
     },
     {
       "label": "Socials",
@@ -96,8 +97,12 @@
       "href": "https://github.com/dash1101"
     },
     {
-      "label": "Questions",
+      "label": "FAQ",
       "href": "faq.html"
+    },
+    {
+      "label": "About",
+      "href": "about.html"
     }
   ],
   "copyright": "Made by dash1101 &middot; &copy; 2026 Phylax LLC, formerly NovaLabs &middot; all rights reserved",

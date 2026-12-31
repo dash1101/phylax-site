@@ -18,13 +18,9 @@ path: d1.html
       <a class="btn btn-ghost" href="{{root}}d2.html">Meet the Phylax D2</a>
     </div>
   </div>
-  <figure class="render glass">
-    <picture>
-      <source type="image/avif" srcset="{{root}}img/d1/render/render-clear-800.avif 800w, {{root}}img/d1/render/render-clear-1280.avif 1280w" sizes="(max-width: 900px) 94vw, 600px">
-      <source type="image/webp" srcset="{{root}}img/d1/render/render-clear-800.webp 800w, {{root}}img/d1/render/render-clear-1280.webp 1280w" sizes="(max-width: 900px) 94vw, 600px">
-      <img src="{{root}}img/d1/render/render-clear-1280.jpg" width="1280" height="853" alt="The Phylax D1 in a clear printed case, with the Wi-Fi screen lit and two antennas" fetchpriority="high" decoding="async">
-    </picture>
-    <figcaption>Phylax D1 in a clear printed case &middot; concept render</figcaption>
+  <figure class="render wiring-fig">
+    <a href="{{root}}docs/d1/build.html" aria-label="Open the wiring guide">{{wiring_art}}</a>
+    <figcaption>The first build: a screen, a knob and two buttons. Radios and other parts come after. <a href="{{root}}docs/d1/build.html">Wiring guide</a></figcaption>
   </figure>
 </section>
 
@@ -45,30 +41,9 @@ path: d1.html
 </section>
 
 <section class="wrap sec" id="inside">
-  <div class="sec-head"><div class="eyebrow"><span class="stripes" aria-hidden="true"><i></i><i></i><i></i></span>Inside</div><h2>The reference build</h2><p>These are the parts for it. The picture was drawn earlier, with an SX1278 LoRa module for 433&nbsp;MHz, an infrared LED and a smaller 1000&nbsp;mAh battery. You don&rsquo;t have to match them. You can already choose between three kinds of screen and move any pin, and a setup that asks what you have (knob or D-pad, which GPS, which radios) is next. The case is a design on a computer so far, and nobody has test-fitted it with the real parts. The optional GPS, sensor and vibration modules are left out of this build.</p></div>
+  <div class="sec-head"><div class="eyebrow"><span class="stripes" aria-hidden="true"><i></i><i></i><i></i></span>Inside</div><h2>One way to build it</h2><p>These are the parts the guides use, and the pin each one goes on. You don&rsquo;t have to match them. You can already choose between three kinds of screen and move any pin, and a setup that asks what you have is next. Put it on a breadboard, in a printed case or on a circuit board of your own.</p></div>
   <div class="inside">
-    <figure class="render glass" style="margin:0">
-      <div class="hotspots">
-        <picture>
-          <source type="image/avif" srcset="{{root}}img/d1/render/render-exploded-720.avif 720w, {{root}}img/d1/render/render-exploded-1200.avif 1200w, {{root}}img/d1/render/render-exploded-1600.avif 1600w" sizes="(max-width: 900px) 94vw, 540px">
-          <source type="image/webp" srcset="{{root}}img/d1/render/render-exploded-720.webp 720w, {{root}}img/d1/render/render-exploded-1200.webp 1200w, {{root}}img/d1/render/render-exploded-1600.webp 1600w" sizes="(max-width: 900px) 94vw, 540px">
-          <img src="{{root}}img/d1/render/render-exploded-1200.jpg" width="1200" height="1250" alt="The Phylax D1 taken apart in layers: the lens, screen and knob on top, then the Pico 2 W, radios and NFC board on a printed deck, then the battery and the bottom of the case" loading="lazy" decoding="async">
-        </picture>
-        <span class="dot" style="--x:.4600;--y:.3168" aria-hidden="true">1</span>
-        <span class="dot" style="--x:.3760;--y:.4422" aria-hidden="true">2</span>
-        <span class="dot" style="--x:.5809;--y:.4958" aria-hidden="true">3</span>
-        <span class="dot" style="--x:.5023;--y:.4520" aria-hidden="true">4</span>
-        <span class="dot" style="--x:.3875;--y:.5880" aria-hidden="true">5</span>
-        <span class="dot" style="--x:.4345;--y:.3760" aria-hidden="true">6</span>
-        <span class="dot" style="--x:.5725;--y:.3066" aria-hidden="true">7</span>
-        <span class="dot" style="--x:.6694;--y:.3726" aria-hidden="true">8</span>
-        <span class="dot" style="--x:.4417;--y:.5400" aria-hidden="true">9</span>
-        <span class="dot" style="--x:.6035;--y:.5806" aria-hidden="true">10</span>
-        <span class="dot" style="--x:.5502;--y:.6764" aria-hidden="true">11</span>
-        <span class="dot" style="--x:.4929;--y:.5836" aria-hidden="true">12</span>
-      </div>
-      <figcaption>Concept render of the printed case &middot; parts at their datasheet sizes</figcaption>
-    </figure>
+    {{pico}}
     <ol class="partlist">
       <li><b>2.42&Prime; OLED</b><span>SSD1309, 128&times;64, under a smoked acrylic lens</span></li>
       <li><b>Raspberry Pi Pico 2 W</b><span>RP2350, two Cortex-M33 cores, Wi-Fi and Bluetooth</span></li>

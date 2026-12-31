@@ -293,6 +293,8 @@ class Site:
         for s in meta.get("scripts", "").split():
             scripts += '<script src="%s%s"></script>' % (root, s)
         styles = '<link rel="stylesheet" href="%s%s">' % (root, meta["styles"]) if meta.get("styles") else ""     # a page's own
+        if "{{wiring_art}}" in body or "{{pico}}" in body:
+            body = body.replace("{{wiring_art}}", docs_parts.wiring_art()).replace("{{pico}}", docs_parts.pico())
         body = body.replace("<main>", '<main id="main">', 1)
         path = meta.get("path", "")
         url = meta.get("canonical") or self.site["url"] + page_url(path)

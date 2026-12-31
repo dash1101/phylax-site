@@ -15,7 +15,7 @@ path: index.html
       <a class="btn btn-primary" href="{{root}}d2.html">About the D2</a>
       <a class="btn btn-ghost" href="{{root}}faq.html">What is this?</a>
     </div>
-    <p class="who">Made by one person, <a href="https://github.com/dash1101" target="_blank" rel="noopener">dash1101</a><span class="who-dot"> &middot; <a href="{{root}}dot.html">Meet Dot</a></span></p>
+    <p class="who">Made by one person, <a href="{{root}}about.html">dash1101</a><span class="who-dot"> &middot; <a href="{{root}}dot.html">Meet Dot</a></span></p>
   </div>
   <figure class="render glass">
     <picture data-light-alt="A render of the Phylax D2 prototype on a light ground: a handheld in a frosted see-through case, the circuit board showing faintly inside, with a color screen on its left showing the RPCortex home screen, a red D-pad, OK button and two round keys on its right, the Phylax logo on the raised end, and two antennas standing up from its top edge">
@@ -56,14 +56,10 @@ path: index.html
         </div>
       </div>
     </div>
-    <figure class="render glass">
-      <picture>
-        <source type="image/avif" srcset="{{root}}img/d1/render/render-exploded-720.avif 720w, {{root}}img/d1/render/render-exploded-1200.avif 1200w" sizes="(max-width: 900px) 94vw, 480px">
-        <source type="image/webp" srcset="{{root}}img/d1/render/render-exploded-720.webp 720w, {{root}}img/d1/render/render-exploded-1200.webp 1200w" sizes="(max-width: 900px) 94vw, 480px">
-        <img src="{{root}}img/d1/render/render-exploded-720.jpg" width="720" height="750" alt="The Phylax D1 taken apart: the screen and knob above, the Pico 2 W and radio modules on a printed deck, the battery and case below" loading="lazy" decoding="async">
-      </picture>
-      <figcaption>Phylax D1, taken apart &middot; concept render</figcaption>
-    </figure>
+    <figure class="render wiring-fig">
+    <a href="{{root}}docs/d1/build.html" aria-label="Open the wiring guide">{{wiring_art}}</a>
+    <figcaption>The start of a D1: a screen, a knob and two buttons on a Pico 2 W. <a href="{{root}}docs/d1/build.html">Wiring guide</a></figcaption>
+  </figure>
   </div>
 </section>
 
@@ -95,9 +91,5 @@ path: index.html
     <p>A cozy, glowing Christmas village drawn in the terminal, running as an interactive live wallpaper on Linux, Windows, Android and the web. Written in Rust.</p>
     <a class="go" href="https://github.com/dash1101/xmas-tui" target="_blank" rel="noopener">dash1101/xmas-tui &rarr;</a></article>
   </div>
-</section>
-
-<section class="wrap sec" id="about">
-  <div class="about"><div><h2>About Phylax</h2></div><div class="col"><p>Phylax is one person, dash1101, working on small devices and the software for them.</p><p>Each project page says what has run on real hardware, what has only been tested on a computer, and what is still planned. The <a href="{{root}}faq.html">questions page</a> covers the rest, in plain words.</p><p class="foot">Questions, ideas and hardware mods are always welcome on the <a href="{{root}}socials.html">socials page</a>.</p></div></div>
 </section>
 </main>

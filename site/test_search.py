@@ -21,7 +21,7 @@ FINDS = {
     "walkie talkie": "Messages", "remote": "remote", "wifi": "Wi-Fi", "wi-fi": "Wi-Fi", "wi fi": "Wi-Fi", "tracker": "Offline maps",
     "sos": "SOS", "mesages": "Messages", "blutooth": "Bluetooth", "sub ghz": "Sub-GHz", "how do I install": "Install", "forcast": "Weather",
     "battery": "Battery", "privacy": "Privacy", "dht11": "DHT11", "emergancy": "SOS", "calculater": "Calculator", "pdf": "PDFs",
-    "contact": "Socials", "email": "Socials", "support": "Socials", "guides": "Docs", "docs": "Docs", "projects": "Phylax D", "D": "Phylax D",
+    "contact": "Socials", "email": "Socials", "support": "Socials", "guides": "Docs", "docs": "Docs", "projects": "Devices", "D": "Devices",
     "ssh": "SSH from a computer", "badusb": "charging port", "do not disturb": "Quiet hours", "features": "features",
     "waterproof": "Is it waterproof?", "touchscreen": "touchscreen", "kit": "Phylax D1", "diy": "Phylax D1", "2fa": "Login codes", "torch": "Torch", "stopwatch": "stopwatch",
     "compass": "Saved places", "price": "for sale", "buy": "Parts and prices", "refund": "Donate", "release date": "for sale", "cost": "Parts and prices",

@@ -72,20 +72,20 @@ og_image: img/d2/og-2.jpg
       <article class="chapter" id="part-01" data-i="01" data-title="RP2350B and memory" data-parts="brain" data-s="about" data-call="RP2350B, flash and PSRAM" data-view="under" data-still="underside">
         <div class="card glass reveal"><div class="tag">01 &middot; Brain</div><h3>RP2350B, flash and PSRAM</h3>
           <p>It&rsquo;s the same family of chip as the Pico 2 W in the D1, in the bigger package with 48 pins to hand out. You get two Cortex-M33 cores at 150&nbsp;MHz and 520&nbsp;KB of RAM on the chip, with 16&nbsp;MB of flash and 8&nbsp;MB of PSRAM next to it. RPCortex already uses both cores, so radio work can run on one while the screen and menus run on the other. The chip&rsquo;s PIO blocks handle the timing-critical signals for sub-GHz, infrared and 125&nbsp;kHz.</p>
-          <div class="was"><span class="d1crop" style="--x:.3760;--y:.4422"><img src="{{root}}img/d1/render/render-exploded-720.webp" width="720" height="750" alt="" loading="lazy" decoding="async"></span><p><b>On the Phylax D1</b> a Raspberry Pi Pico 2 W: the same RP2350, on a module.</p></div></div>
+          <div class="was"><p><b>On the Phylax D1</b> a Raspberry Pi Pico 2 W: the same RP2350, on a module.</p></div></div>
       </article>
 
       <article class="chapter" id="part-02" data-i="02" data-title="Screen" data-parts="screen" data-s="wireless" data-call="2.4-inch IPS, 320 × 240" data-view="screen" data-still="hero">
         <div class="card glass reveal"><div class="tag">02 &middot; Screen</div><h3>2.4-inch IPS color screen</h3>
           <p>A 2.4-inch color panel at 320 by 240, and IPS rather than the cheaper TN kind, so it reads well from any angle. The D2 uses the bare panel instead of a module, so the glass runs close to the edge of the case and the bezel stays thin. It plugs into a connector instead of being soldered, so a cracked screen can be swapped, and a small driver on the board dims the backlight. The menus are drawn for it, in color, and they turn with it when the D2 is held upright.</p>
           <p class="aside">The color screen replaced the mono OLED in the latest round of the design, and the panel is chosen: a 2.4-inch IPS at 320 by 240 with an ST7789 controller.</p>
-          <div class="was"><span class="d1crop" style="--x:.4201;--y:.2749"><img src="{{root}}img/d1/render/render-exploded-720.webp" width="720" height="750" alt="" loading="lazy" decoding="async"></span><p><b>On the Phylax D1</b> a 2.42-inch monochrome OLED, as a ready-made module.</p></div></div>
+          <div class="was"><p><b>On the Phylax D1</b> a 2.42-inch monochrome OLED, as a ready-made module.</p></div></div>
       </article>
 
       <article class="chapter" id="part-03" data-i="03" data-title="Wi-Fi and Bluetooth" data-parts="wifi" data-s="wifi" data-call="RM2: Wi-Fi and Bluetooth" data-view="under" data-still="underside">
         <div class="card glass reveal"><div class="tag">03 &middot; Wireless</div><h3>Wi-Fi and Bluetooth</h3>
           <p>An RM2 module carries the same CYW43439 radio as the Pico 2 W, so RPCortex&rsquo;s network stack works as it is: Wi-Fi, SSH, updates over the air, and Bluetooth LE and Classic.</p>
-          <div class="was"><span class="d1crop" style="--x:.3760;--y:.4422"><img src="{{root}}img/d1/render/render-exploded-720.webp" width="720" height="750" alt="" loading="lazy" decoding="async"></span><p><b>On the Phylax D1</b> the radio built into the Pico 2 W.</p></div></div>
+          <div class="was"><p><b>On the Phylax D1</b> the radio built into the Pico 2 W.</p></div></div>
       </article>
 
       <article class="chapter" id="part-04" data-i="04" data-title="5 GHz Wi-Fi" data-parts="c5" data-s="capture" data-call="ESP32-C5: 2.4 and 5 GHz" data-view="under" data-still="underside">
@@ -97,19 +97,19 @@ og_image: img/d2/og-2.jpg
       <article class="chapter" id="part-05" data-i="05" data-title="Sub-GHz" data-parts="subghz" data-s="subghz" data-call="Two CC1101s, one antenna" data-view="under" data-still="underside">
         <div class="card glass reveal"><div class="tag">05 &middot; Sub-GHz</div><h3>Two CC1101 radios</h3>
           <p>One CC1101 is built for 315 and 433&nbsp;MHz and the other for 868 and 915&nbsp;MHz, each laid out after the chip maker&rsquo;s own reference design. A small RF switch joins them to one antenna. Together they cover the common bands for remotes, sensors and doorbells.</p>
-          <div class="was"><span class="d1crop" style="--x:.5809;--y:.4958"><img src="{{root}}img/d1/render/render-exploded-720.webp" width="720" height="750" alt="" loading="lazy" decoding="async"></span><p><b>On the Phylax D1</b> one CC1101 module, at 433&nbsp;MHz.</p></div></div>
+          <div class="was"><p><b>On the Phylax D1</b> one CC1101 module, at 433&nbsp;MHz.</p></div></div>
       </article>
 
       <article class="chapter" id="part-06" data-i="06" data-title="LoRa" data-parts="lora" data-s="lora" data-call="SX1276 LoRa, its own antenna" data-view="under" data-still="underside">
         <div class="card glass reveal"><div class="tag">06 &middot; Long range</div><h3>LoRa</h3>
           <p>An SX1276 for long-range messages, on 868/915&nbsp;MHz (915&nbsp;MHz in the US), with an antenna of its own. It doesn&rsquo;t share with the sub-GHz radios, so a mesh can keep listening while you work on something else.</p>
-          <div class="was"><span class="d1crop" style="--x:.5023;--y:.4520"><img src="{{root}}img/d1/render/render-exploded-720.webp" width="720" height="750" alt="" loading="lazy" decoding="async"></span><p><b>On the Phylax D1</b> an SX1276 module at 915&nbsp;MHz.</p></div></div>
+          <div class="was"><p><b>On the Phylax D1</b> an SX1276 module at 915&nbsp;MHz.</p></div></div>
       </article>
 
       <article class="chapter" id="part-07" data-i="07" data-title="NFC" data-parts="nfc" data-s="nfc" data-call="ST25R3916 NFC" data-view="tray" data-still="exploded">
         <div class="card glass reveal"><div class="tag">07 &middot; 13.56&nbsp;MHz</div><h3>NFC</h3>
           <p>An ST25R3916, the same NFC chip as the Flipper Zero, is designed to read and write cards and tags (NFC-A, B, F and V, ISO&nbsp;15693 included), with its antenna inside the back of the case.</p>
-          <div class="was"><span class="d1crop" style="--x:.4081;--y:.5682"><img src="{{root}}img/d1/render/render-exploded-720.webp" width="720" height="750" alt="" loading="lazy" decoding="async"></span><p><b>On the Phylax D1</b> a PN532 board that reads through the back.</p></div></div>
+          <div class="was"><p><b>On the Phylax D1</b> a PN532 board that reads through the back.</p></div></div>
       </article>
 
       <article class="chapter" id="part-08" data-i="08" data-title="125 kHz" data-parts="lf" data-s="lf" data-call="125 kHz coil" data-view="tray" data-still="exploded">
@@ -118,7 +118,7 @@ og_image: img/d2/og-2.jpg
           <p class="aside">On the Phylax D1, 125&nbsp;kHz needs an add-on module, and only reads.</p></div>
       </article>
 
-      <article class="chapter" id="part-09" data-i="09" data-title="GPS" data-parts="gps" data-s="gps" data-call="GPS and patch antenna" data-view="lid" data-still="inside">
+      <article class="chapter" id="part-09" data-i="09" data-title="GPS" data-parts="gps" data-s="map" data-call="GPS and patch antenna" data-view="lid" data-still="inside">
         <div class="card glass reveal"><div class="tag">09 &middot; Location</div><h3>GPS</h3>
           <p>A Quectel L86 module with its own patch antenna, under a thin part of the front. It gives position, the time from the satellites, and the location for wardriving logs. It gets a power switch of its own too, because a GPS has no good way to sit idle.</p>
           <p class="aside">On the Phylax D1, GPS is an optional add-on module.</p></div>
@@ -127,7 +127,7 @@ og_image: img/d2/og-2.jpg
       <article class="chapter" id="part-10" data-i="10" data-title="Infrared" data-parts="ir" data-s="ir" data-call="IR LED and receiver" data-view="lid" data-still="inside">
         <div class="card glass reveal"><div class="tag">10 &middot; Infrared</div><h3>IR LED and receiver</h3>
           <p>At the end of the case, for learning remotes and playing them back.</p>
-          <div class="was"><span class="d1crop" style="--x:.4345;--y:.3760"><img src="{{root}}img/d1/render/render-exploded-720.webp" width="720" height="750" alt="" loading="lazy" decoding="async"></span><p><b>On the Phylax D1</b> a receiver only. It can tell that a remote was pressed, and learning comes later.</p></div></div>
+          <div class="was"><p><b>On the Phylax D1</b> a receiver only. It can tell that a remote was pressed, and learning comes later.</p></div></div>
       </article>
 
       <article class="chapter" id="part-11" data-i="11" data-title="iButton" data-parts="ibutton" data-s="ibutton" data-call="1-Wire pads" data-view="lid" data-still="inside">
@@ -139,7 +139,7 @@ og_image: img/d2/og-2.jpg
         <div class="card glass reveal"><div class="tag">12 &middot; Power</div><h3>Battery and charging</h3>
           <p>A flat cell of about 1,900&nbsp;mAh behind the board. USB-C charging keeps working while the device is off, a fuel gauge reports what&rsquo;s left, and a buck-boost converter holds 3.3&nbsp;V steady as the cell runs down. A button on the side wakes it from sleep.</p>
           <p class="aside">The screen shows sample values. How long a charge lasts will be measured on the first board.</p>
-          <div class="was"><span class="d1crop" style="--x:.5502;--y:.6764"><img src="{{root}}img/d1/render/render-exploded-720.webp" width="720" height="750" alt="" loading="lazy" decoding="async"></span><p><b>On the Phylax D1</b> a 2,000&nbsp;mAh LiPo and a TP4056 charger board.</p></div></div>
+          <div class="was"><p><b>On the Phylax D1</b> a 2,000&nbsp;mAh LiPo and a TP4056 charger board.</p></div></div>
       </article>
 
       <article class="chapter" id="part-13" data-i="13" data-title="Radio kill switch" data-parts="kill led" data-s="subghz" data-call="Radio kill switch" data-kill data-view="edge" data-still="hero">
@@ -152,7 +152,7 @@ og_image: img/d2/og-2.jpg
       <article class="chapter" id="part-14" data-i="14" data-title="D-pad and buttons" data-parts="controls led" data-s="stack" data-call="D-pad, Home, Back, power" data-view="keys" data-still="hero">
         <div class="card glass reveal"><div class="tag">14 &middot; Controls</div><h3>D-pad and buttons</h3>
           <p>A D-pad with OK in the middle, Home and Back beside it, and a power button on the side. It replaces the D1&rsquo;s knob, which makes the case flatter without a shaft and cap, and left and right become new moves. A small vibration motor, a buzzer and a tiny RGB light give feedback.</p>
-          <div class="was"><span class="d1crop" style="--x:.5725;--y:.3066"><img src="{{root}}img/d1/render/render-exploded-720.webp" width="720" height="750" alt="" loading="lazy" decoding="async"></span><p><b>On the Phylax D1</b> a knob that turns and presses, with Home and Back beside it.</p></div></div>
+          <div class="was"><p><b>On the Phylax D1</b> a knob that turns and presses, with Home and Back beside it.</p></div></div>
       </article>
       <article class="chapter" id="part-15" data-i="15" data-title="Flipper Zero files" data-parts="sd" data-s="files" data-call="microSD card" data-view="under" data-still="underside">
         <div class="card glass reveal"><div class="tag">15 &middot; Files</div><h3>Opens Flipper Zero files</h3>
@@ -391,7 +391,7 @@ og_image: img/d2/og-2.jpg
 </section>
 <section class="wrap sec" id="more">
   <div class="links">
-    <a class="link-card" href="{{root}}d1.html"><h3>The Phylax D1</h3><p>The DIY handheld as it stands: renders, parts and build progress.</p></a>
+    <a class="link-card" href="{{root}}d1.html"><h3>The Phylax D1</h3><p>The DIY handheld as it stands: wiring, parts and build progress.</p></a>
     <a class="link-card" href="{{root}}docs/d2/overview.html"><h3>Phylax D2 notes</h3><p>The longer write-up: the two-processor design and what moved over from the D1.</p></a>
     <a class="link-card" href="{{root}}socials.html"><h3>Ideas welcome</h3><p>Suggestions, hardware mods and feature requests, by email or on Discord.</p></a>
   </div>

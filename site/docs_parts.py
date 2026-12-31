@@ -243,3 +243,92 @@ def expand(text, pages):
             raise SystemExit("a guide asks for {{%s}}, which does not exist" % m.group(1))
         return parts[name](arg)
     return re.sub(r"(?m)^\{\{([^{}]+)\}\}$", one, text)
+
+
+def wiring_art():
+    """The first build as a drawing: the screen, the knob and the two buttons, wire by wire. The ends come from WIRES and the
+    pin maps, so the drawing cannot say something else than the guide. A module's pins sit level with the Pico's."""
+    pins, top, row = board_pins(), 90, 28
+
+    def spot(sig):
+        n = {"3V3": 36}.get(sig) or header_pin(pins[sig])
+        return ("l", top + (n - 1) * row) if n <= 20 else ("r", top + (40 - n) * row)
+
+    def ends(key):
+        return [(name, sig) for name, sig, _ in WIRES[key]]
+
+    def color(sig):
+        return "var(--w-%s)" % COLOR.get(sig, "violet")
+
+    back, front, on = [], [], {}
+
+    def wire(d, sig):
+        back.append('<path class="halo" d="%s"/><path d="%s" style="stroke:%s"/>' % (d, d, color(sig)))
+
+    def end(x, y, sig):
+        front.append('<circle cx="%d" cy="%d" r="5" style="fill:%s"/>' % (x, y, color(sig)))
+
+    def text(x, y, t, cls="", anchor="start"):
+        front.append('<text x="%d" y="%d" class="%s" text-anchor="%s">%s</text>' % (x, y, cls, anchor, html.escape(t)))
+
+    def straight(x, y, sig, label, side):                # a module's pin and a Pico pin at the same height
+        px = 262 if side == "l" else 378
+        wire("M%d %dH%d" % (x, y, px), sig)
+        end(x, y, sig)
+        on[(side, y)] = "GND" if sig == "GND" else "GP%d" % pins[sig]
+        text(x + (-11 if side == "l" else 11), y + 5, label, "", "end" if side == "l" else "start")
+
+    # the screen: data wires on pins 1 and 2, ground on 3
+    names = {sig: name for name, sig in ends("screen")}
+    for sig in ("sda", "scl"):
+        side, y = spot(sig)
+        straight(176, y, sig, names[sig], side)
+    straight(176, top + 2 * row, "GND", names["GND"], "l")
+    # 3.3 V: over the top of the board, and down to the knob
+    _, v = spot("3V3")
+    wire("M176 62H216V28H420V%dH378" % v, "3V3")
+    on[("r", v)] = "3V3"
+    end(176, 62, "3V3")
+    text(165, 67, names["3V3"], "", "end")
+    # the knob: its switch, ground and two outputs sit on four pins in a row
+    for name, sig in ends("knob"):
+        if sig == "3V3":
+            y = top + 15 * row
+            wire("M176 %dH216V62" % y, "3V3")
+            end(176, y, sig)
+            end(216, 62, sig)
+            text(165, y + 5, name, "", "end")
+        else:
+            side, y = ("l", top + 17 * row) if sig == "GND" else spot(sig)
+            straight(176, y, sig, name.split(" ")[0], side)
+    # the buttons, each between a pin and the ground pin beside it
+    for title, sig, ground in (("Home", "btn2", 33), ("Back", "btn1", 28)):
+        side, y = spot(sig)
+        g = top + (40 - ground) * row
+        straight(470, y, sig, title, side)
+        straight(470, g, "GND", "GND", side)
+        a, b = min(y, g) - 22, max(y, g) + 22
+        back.append('<rect class="mod" x="456" y="%d" width="174" height="%d" rx="10"/>' % (a, b - a))
+        front.append('<circle class="cap-o" cx="590" cy="%d" r="19"/><circle class="cap-i" cx="590" cy="%d" r="12"/>' % ((a + b) // 2, (a + b) // 2))
+
+    # the Pico itself
+    pico_ = '<rect class="usb" x="299" y="52" width="42" height="26" rx="4"/><rect class="pcb" x="254" y="66" width="132" height="%d" rx="10"/>' % (19 * row + 48)
+    for i in range(20):
+        y = top + i * row
+        for side, x in (("l", 262), ("r", 378)):
+            name = on.get((side, y))
+            pico_ += '<circle class="hole%s" cx="%d" cy="%d" r="6"/>' % (" lit" if name else "", x, y)
+            if name:
+                pico_ += '<text class="gp" x="%d" y="%d" text-anchor="%s">%s</text>' % (x + (12 if side == "l" else -12), y + 5, "start" if side == "l" else "end", name)
+    pico_ += '<rect class="chip" x="296" y="444" width="48" height="48" rx="4"/><text class="chip-t" x="320" y="473" text-anchor="middle">RP2350</text>'
+    pico_ += '<text class="nm" x="320" y="250" text-anchor="middle">Pico 2 W</text>'
+    mods = ('<rect class="mod" x="10" y="40" width="180" height="212" rx="10"/><rect class="lcd" x="22" y="164" width="156" height="76" rx="5"/>'
+            '<text class="lcd-t" x="100" y="208" text-anchor="middle">Phylax D1</text><text class="nm" x="22" y="67">Screen</text>'
+            '<rect class="mod" x="10" y="%d" width="180" height="190" rx="10"/><text class="nm" x="22" y="%d">Knob</text>'
+            '<circle class="cap-o" cx="66" cy="%d" r="38"/><circle class="cap-i" cx="66" cy="%d" r="27"/><path class="mark" d="M66 %dv13"/>'
+            % (top + 15 * row - 44, top + 15 * row - 15, top + 17 * row + 8, top + 17 * row + 8, top + 17 * row - 14))
+    label = ("Wiring for a first Phylax D1: a small screen, a knob and two buttons joined to a Raspberry Pi Pico 2 W by thirteen wires. "
+             "The wiring guide says the same in words.")
+    order = "".join(b for b in back if b.startswith("<rect")) + mods + "".join(b for b in back if not b.startswith("<rect"))
+    return ('<svg class="wiring" viewBox="0 0 640 %d" role="img" aria-label="%s">%s%s%s</svg>'
+            % (top + 19 * row + 48, label, order, pico_, "".join(front)))
