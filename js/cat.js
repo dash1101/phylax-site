@@ -9,7 +9,7 @@
 (function () {
   'use strict';
   var KEY = 'cat', SIZE = 1.5;
-  var EDGES = '.glass,.panel,.cap-grid,.g-card,.g-path a,.link-card,.f-card,.render,.sec,.f-head,.foot,.faq-q,.tbl-wrap,.prose pre,.prose > h2,.prose img';
+  var EDGES = '.front-edge,.glass,.panel,.cap-grid,.g-card,.g-path a,.link-card,.f-card,.render,.sec,.f-head,.foot,.faq-q,.tbl-wrap,.prose pre,.prose > h2,.prose img';
   var NEVER = '.nav,.g-side,.g-toc,.stage-wrap,.f-bar,.f-need,.tm-note,.fcc-note,.warn,form,dialog,[data-no-cat]';   // not on them
   var CLEAR = 'figcaption,.fcc-note,.warn,.tm-note,.stage-wrap,form,iframe,[data-no-cat]';                                       // and never in front of them
   var USEFUL = 'a,button,input,label,select,textarea,summary,[role=button]';
@@ -136,6 +136,7 @@
             if (!r.width && !r.height && getComputedStyle(n).display !== 'contents') continue;
             if (r.width && (r.bottom < 0 || r.top > H)) continue;
             if (/^(IMG|svg|CANVAS|VIDEO|IFRAME|INPUT|BUTTON|SELECT|TEXTAREA|PRE)$/.test(n.tagName) || n.matches('.btn,.pill,.badge,.chip')) add(r);
+            if (n.matches('.front-world')) continue;          // the table's edges are cut to where he fits
             if (n.tagName === 'DETAILS' && !n.open) { if (n.querySelector('summary')) walk(n.querySelector('summary')); }
             else if (n.tagName !== 'svg') walk(n);
           }
